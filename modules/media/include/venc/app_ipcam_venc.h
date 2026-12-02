@@ -189,6 +189,27 @@ typedef struct APP_RC_PARAM_T {
     VENC_RC_QPMAP_MODE_E enQpMapMode;
 } APP_RC_PARAM_S;
 
+/* VENC channel crop config, applied via CVI_VENC_SetChnParam.
+ * Note: u32X must be multiple of 16 (VENC hardware alignment requirement).
+ * The crop rect is applied on the input frame before encoding, the encoded
+ * stream size is (u32Width x u32Height) of the crop rect, not the channel
+ * u32Width/u32Height. */
+typedef struct APP_VENC_CROP_CFG_T {
+    CVI_BOOL bEnable;   /* RW; crop enable */
+    CVI_U32  u32X;      /* RW; crop start X, must be multiple of 16 */
+    CVI_U32  u32Y;      /* RW; crop start Y */
+    CVI_U32  u32Width;  /* RW; crop width  */
+    CVI_U32  u32Height; /* RW; crop height */
+} APP_VENC_CROP_CFG_S;
+
+/* VENC de-breath effect config, applied via CVI_VENC_SetDebreathEffect.
+ * Reduces the breathing/flicker artifact between I/P frames. */
+typedef struct APP_VENC_DEBREATH_CFG_T {
+    CVI_BOOL bEnable;       /* RW; de-breath enable */
+    CVI_S32  s32Strength0;  /* RW; Range:[0,35]; strength0 */
+    CVI_S32  s32Strength1;  /* RW; Range:[0,35]; strength1 */
+} APP_VENC_DEBREATH_CFG_S;
+
 typedef struct APP_VENC_CHN_CFG_T {
     CVI_BOOL bEnable;   /* set by param_config.ini , DO NOT update by coding */
     CVI_BOOL bStart;
@@ -219,7 +240,11 @@ typedef struct APP_VENC_CHN_CFG_T {
     VENC_RC_MODE_E enRcMode;
     APP_RC_PARAM_S stRcParam;
     APP_JPEG_CODEC_PARAM_S stJpegCodecParam;
+    APP_H265_TRANS_PARAM_S stH265TransParam;
+    APP_H264_TRANS_PARAM_S stH264TransParam;
     APP_FRAMELOST_PARAM_S stFrameLostCtrl;
+    APP_VENC_CROP_CFG_S stCropCfg;
+    APP_VENC_DEBREATH_CFG_S stDebreathCfg;
     FILE *pFile;
     CVI_U32 frameNum;
     CVI_U32 fileNum;
@@ -256,6 +281,8 @@ APP_VENC_CHN_CFG_S *app_ipcam_VencChnCfg_Get(VENC_CHN VencChn);
 int app_ipcam_Venc_Init(APP_VENC_CHN_E VencIdx);
 int app_ipcam_Venc_Start(APP_VENC_CHN_E VencIdx);
 int app_ipcam_Venc_Stop(APP_VENC_CHN_E VencIdx);
+CVI_S32 app_ipcam_Venc_Crop_Set(VENC_CHN VencChn, APP_VENC_CROP_CFG_S *pstCropCfg);
+CVI_S32 app_ipcam_Venc_Debreath_Set(VENC_CHN VencChn, APP_VENC_DEBREATH_CFG_S *pstDebreathCfg);
 void app_ipcam_JpgCapFlag_Set(CVI_BOOL bEnable);
 int app_ipcam_VencSize_Set(void);
 int app_ipcam_VencResize_Stop(APP_VENC_CHN_E enVencChn, CVI_S32 bSubSizeReset);

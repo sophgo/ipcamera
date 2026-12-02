@@ -30,6 +30,11 @@ typedef struct APP_VPSS_GRP_CFG_S {
     CVI_BOOL bBindMode;
     MMF_CHN_S astChn[2];
     VPSS_CHN_BUF_WRAP_S stVpssChnBufWrap[VPSS_MAX_PHY_CHN_NUM];
+    /* LDC distortion correction (per chn) */
+    CVI_BOOL abLdcEnable[VPSS_MAX_PHY_CHN_NUM];          /* RW; whether LDC is enabled */
+    CVI_BOOL abLdcLoadMesh[VPSS_MAX_PHY_CHN_NUM];        /* RW; TRUE=load mesh bin, FALSE=param-only */
+    CVI_CHAR aszLdcMeshFile[VPSS_MAX_PHY_CHN_NUM][128];  /* RW; board-side path of calibrated mesh bin */
+    VPSS_LDC_ATTR_S astLdcAttr[VPSS_MAX_PHY_CHN_NUM];    /* RW; LDC attributes (param-only mode) */
 } APP_VPSS_GRP_CFG_T;
 
 typedef struct APP_VPSS_STITCH_PAIR_S {

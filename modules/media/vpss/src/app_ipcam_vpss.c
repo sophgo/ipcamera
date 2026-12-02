@@ -1,5 +1,7 @@
 #include "app_ipcam_vpss.h"
 #include "app_ipcam_paramparse.h"
+#include "cvi_gdc.h"
+#include "cvi_comm_gdc.h"
 #include <pthread.h>
 #include <sys/prctl.h>
 
@@ -172,6 +174,41 @@ int app_ipcam_Vpss_Create(VPSS_GRP VpssGrp)
             if (CVI_VPSS_EnableChn(pstVpssGrpCfg->VpssGrp, VpssChn) != CVI_SUCCESS) {
                 APP_PROF_LOG_PRINT(LEVEL_ERROR, "CVI_VPSS_EnableChn(%d) failed with %d\n", VpssChn, s32Ret);
                 goto VPSS_EXIT;
+            }
+
+            /* LDC: configured after CVI_VPSS_EnableChn.
+             * Per owner: CVI_GDC_LoadMesh alone takes effect for VPSS (it internally
+             * issues the VPSS LDC ioctl with bEnable=TRUE + mesh handle).
+             * Param-only path falls back to CVI_VPSS_SetChnLDCAttr. */
+            if (pstVpssGrpCfg->abLdcEnable[VpssChn]) {
+                if (pstVpssGrpCfg->abLdcLoadMesh[VpssChn] &&
+                    strlen(pstVpssGrpCfg->aszLdcMeshFile[VpssChn]) > 1) {
+                    MESH_DUMP_ATTR_S stMeshDumpAttr = {0};
+                    strncpy(stMeshDumpAttr.binFileName, pstVpssGrpCfg->aszLdcMeshFile[VpssChn],
+                            sizeof(stMeshDumpAttr.binFileName) - 1);
+                    stMeshDumpAttr.enModId = CVI_ID_VPSS;
+                    stMeshDumpAttr.vpssMeshAttr.grp = pstVpssGrpCfg->VpssGrp;
+                    stMeshDumpAttr.vpssMeshAttr.chn = VpssChn;
+                    s32Ret = CVI_GDC_LoadMesh(&stMeshDumpAttr, &pstVpssGrpCfg->astLdcAttr[VpssChn].stAttr);
+                    if (s32Ret != CVI_SUCCESS) {
+                        APP_PROF_LOG_PRINT(LEVEL_ERROR, "CVI_GDC_LoadMesh(%s) vpss grp%d chn%d failed %#x\n",
+                                            pstVpssGrpCfg->aszLdcMeshFile[VpssChn], pstVpssGrpCfg->VpssGrp, VpssChn, s32Ret);
+                        goto VPSS_EXIT;
+                    }
+                    APP_PROF_LOG_PRINT(LEVEL_INFO, "VPSS grp%d.chn%d LDC load mesh(%s) OK\n",
+                                       pstVpssGrpCfg->VpssGrp, VpssChn, pstVpssGrpCfg->aszLdcMeshFile[VpssChn]);
+                } else {
+                    VPSS_LDC_ATTR_S stVpssLdcAttr = pstVpssGrpCfg->astLdcAttr[VpssChn];
+                    stVpssLdcAttr.bEnable = CVI_TRUE;
+                    s32Ret = CVI_VPSS_SetChnLDCAttr(pstVpssGrpCfg->VpssGrp, VpssChn, &stVpssLdcAttr);
+                    if (s32Ret != CVI_SUCCESS) {
+                        APP_PROF_LOG_PRINT(LEVEL_ERROR, "CVI_VPSS_SetChnLDCAttr grp%d.chn%d failed %#x\n",
+                                            pstVpssGrpCfg->VpssGrp, VpssChn, s32Ret);
+                        goto VPSS_EXIT;
+                    }
+                    APP_PROF_LOG_PRINT(LEVEL_INFO, "VPSS grp%d.chn%d LDC param-only set OK\n",
+                                       pstVpssGrpCfg->VpssGrp, VpssChn);
+                }
             }
 
             pstVpssGrpCfg->abChnCreate[VpssChn] = CVI_TRUE;

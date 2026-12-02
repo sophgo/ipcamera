@@ -95,6 +95,11 @@ typedef struct APP_PARAM_CHN_CFG_S {
     DYNAMIC_RANGE_E enDynamicRange;
     VIDEO_FORMAT_E enVideoFormat;
     COMPRESS_MODE_E enCompressMode;
+    /* LDC distortion correction */
+    CVI_BOOL bLdcEnable;                 /* RW; whether LDC is enabled */
+    CVI_BOOL bLdcLoadMesh;               /* RW; TRUE=load calibrated mesh bin, FALSE=use params only */
+    CVI_CHAR szLdcMeshFile[128];         /* RW; board-side path of calibrated mesh bin */
+    VI_LDC_ATTR_S stLdcAttr;             /* RW; LDC attributes (bEnable + stAttr) */
 } APP_PARAM_CHN_CFG_T;
 
 typedef struct APP_PARAM_SNAP_INFO_S {

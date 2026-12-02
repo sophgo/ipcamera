@@ -206,6 +206,40 @@ int Load_Param_Vi(const char *file)
             pViIniCfg->astChnInfo[i].enCompressMode = enum_num;
         }
 
+        /* LDC distortion correction.
+         * NOTE: stLdcAttr params (aspect/xy_ratio/distortion/...) only take effect
+         * when ldc_load_mesh=0 (param-only mode). When ldc_load_mesh=1 the calibrated
+         * bin already encodes all distortion info, so those params are NOT parsed. */
+        pViIniCfg->astChnInfo[i].bLdcEnable = ini_getl(tmp_section, "ldc_enable", 0, file);
+        pViIniCfg->astChnInfo[i].bLdcLoadMesh = ini_getl(tmp_section, "ldc_load_mesh", 0, file);
+        ini_gets(tmp_section, "ldc_mesh_file", " ",
+                 pViIniCfg->astChnInfo[i].szLdcMeshFile, 128, file);
+        if (pViIniCfg->astChnInfo[i].bLdcEnable) {
+            VI_LDC_ATTR_S *pLdc = &pViIniCfg->astChnInfo[i].stLdcAttr;
+            pLdc->bEnable = CVI_TRUE;
+            pLdc->stAttr.enRotation = ROTATION_0;
+
+            if (!pViIniCfg->astChnInfo[i].bLdcLoadMesh) {
+                /* param-only mode: parse LDC attributes that drive on-the-fly mesh */
+                pLdc->stAttr.bAspect            = ini_getl(tmp_section, "ldc_aspect", 1, file);
+                pLdc->stAttr.s32XYRatio         = ini_getl(tmp_section, "ldc_xy_ratio", 50, file);
+                pLdc->stAttr.s32XRatio          = ini_getl(tmp_section, "ldc_x_ratio", 50, file);
+                pLdc->stAttr.s32YRatio          = ini_getl(tmp_section, "ldc_y_ratio", 50, file);
+                pLdc->stAttr.s32CenterXOffset   = ini_getl(tmp_section, "ldc_center_x", 0, file);
+                pLdc->stAttr.s32CenterYOffset   = ini_getl(tmp_section, "ldc_center_y", 0, file);
+                pLdc->stAttr.s32DistortionRatio = ini_getl(tmp_section, "ldc_distortion", 50, file);
+                APP_PROF_LOG_PRINT(LEVEL_INFO,
+                    "[%s] LDC param-only: aspect=%d xy=%d cx=%d cy=%d dist=%d\n",
+                    tmp_section, pLdc->stAttr.bAspect, pLdc->stAttr.s32XYRatio,
+                    pLdc->stAttr.s32CenterXOffset, pLdc->stAttr.s32CenterYOffset,
+                    pLdc->stAttr.s32DistortionRatio);
+            } else {
+                APP_PROF_LOG_PRINT(LEVEL_INFO,
+                    "[%s] LDC load-mesh: file=%s (stAttr params ignored)\n",
+                    tmp_section, pViIniCfg->astChnInfo[i].szLdcMeshFile);
+            }
+        }
+
         memset(tmp_section, 0, sizeof(tmp_section));
         snprintf(tmp_section, sizeof(tmp_section), "vi_cfg_isp%d", i);
         pViIniCfg->astIspCfg[i].bAfFliter = ini_getl(tmp_section, "af_filter", 0, file);

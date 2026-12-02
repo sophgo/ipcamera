@@ -133,13 +133,12 @@ CVI_S32 app_ipcam_Venc_FrameLost_Set(VENC_CHN VencChn, APP_FRAMELOST_PARAM_S *pF
 CVI_S32 app_ipcam_Venc_H264Trans_Set(VENC_CHN VencChn)
 {
     VENC_H264_TRANS_S h264Trans = { 0 };
+    APP_VENC_CHN_CFG_S *pstVencChnCfg = &g_pstVencCtx->astVencChnCfg[VencChn];
+    APP_H264_TRANS_PARAM_S *pstH264TransParam = &pstVencChnCfg->stH264TransParam;
 
-    APP_H264_TRANS_PARAM_S stH264TransParam;
-    memset(&stH264TransParam, 0, sizeof(APP_H264_TRANS_PARAM_S));
     APP_CHK_RET(CVI_VENC_GetH264Trans(VencChn, &h264Trans), "get H264 trans");
-    stH264TransParam.h264ChromaQpOffset = 0;
 
-    h264Trans.chroma_qp_index_offset = stH264TransParam.h264ChromaQpOffset;
+    h264Trans.chroma_qp_index_offset = pstH264TransParam->h264ChromaQpOffset;
 
     APP_CHK_RET(CVI_VENC_SetH264Trans(VencChn, &h264Trans), "set H264 trans");
 
@@ -233,15 +232,13 @@ CVI_S32 app_ipcam_Venc_H264Vui_Set(VENC_CHN VencChn)
 CVI_S32 app_ipcam_Venc_H265Trans_Set(VENC_CHN VencChn)
 {
     VENC_H265_TRANS_S h265Trans = { 0 };
+    APP_VENC_CHN_CFG_S *pstVencChnCfg = &g_pstVencCtx->astVencChnCfg[VencChn];
+    APP_H265_TRANS_PARAM_S *pstH265TransParam = &pstVencChnCfg->stH265TransParam;
 
-    APP_H265_TRANS_PARAM_S stH265TransParam;
-    memset(&stH265TransParam, 0, sizeof(APP_H265_TRANS_PARAM_S));
     APP_CHK_RET(CVI_VENC_GetH265Trans(VencChn, &h265Trans), "get H265 Trans");
-    stH265TransParam.h265CbQpOffset = 0;
-    stH265TransParam.h265CrQpOffset = 0;
 
-    h265Trans.cb_qp_offset = stH265TransParam.h265CbQpOffset;
-    h265Trans.cr_qp_offset = stH265TransParam.h265CrQpOffset;
+    h265Trans.cb_qp_offset = pstH265TransParam->h265CbQpOffset;
+    h265Trans.cr_qp_offset = pstH265TransParam->h265CrQpOffset;
 
     APP_CHK_RET(CVI_VENC_SetH265Trans(VencChn, &h265Trans), "set H265 Trans");
 
@@ -371,6 +368,72 @@ CVI_S32 app_ipcam_Venc_Jpeg_Param_Set(VENC_CHN VencChn, APP_JPEG_CODEC_PARAM_S *
     return CVI_SUCCESS;
 }
 
+CVI_S32 app_ipcam_Venc_Crop_Set(VENC_CHN VencChn, APP_VENC_CROP_CFG_S *pstCropCfg)
+{
+    VENC_CHN_PARAM_S stChnParam;
+    memset(&stChnParam, 0, sizeof(stChnParam));
+
+    if (pstCropCfg == NULL) {
+        APP_PROF_LOG_PRINT(LEVEL_ERROR, "pstCropCfg is NULL!\n");
+        return CVI_FAILURE;
+    }
+
+    if (!pstCropCfg->bEnable) {
+        APP_PROF_LOG_PRINT(LEVEL_INFO, "VencChn(%d) crop disabled, skip.\n", VencChn);
+        return CVI_SUCCESS;
+    }
+
+    /* s32X must be multiple of 16, align down to be safe. */
+    if (pstCropCfg->u32X & 0xF) {
+        APP_PROF_LOG_PRINT(LEVEL_WARN, "VencChn(%d) crop_x=%d not 16-aligned, align down to %d\n",
+            VencChn, pstCropCfg->u32X, pstCropCfg->u32X & ~0xF);
+        pstCropCfg->u32X &= ~0xF;
+    }
+
+    APP_CHK_RET(CVI_VENC_GetChnParam(VencChn, &stChnParam), "get chn param");
+
+    stChnParam.stCropCfg.bEnable  = pstCropCfg->bEnable;
+    stChnParam.stCropCfg.stRect.s32X      = pstCropCfg->u32X;
+    stChnParam.stCropCfg.stRect.s32Y      = pstCropCfg->u32Y;
+    stChnParam.stCropCfg.stRect.u32Width  = pstCropCfg->u32Width;
+    stChnParam.stCropCfg.stRect.u32Height = pstCropCfg->u32Height;
+
+    APP_CHK_RET(CVI_VENC_SetChnParam(VencChn, &stChnParam), "set chn param");
+
+    APP_PROF_LOG_PRINT(LEVEL_INFO, "VencChn(%d) crop set: xy=(%d,%d) wh=(%d,%d)\n",
+        VencChn, pstCropCfg->u32X, pstCropCfg->u32Y, pstCropCfg->u32Width, pstCropCfg->u32Height);
+
+    return CVI_SUCCESS;
+}
+
+CVI_S32 app_ipcam_Venc_Debreath_Set(VENC_CHN VencChn, APP_VENC_DEBREATH_CFG_S *pstDebreathCfg)
+{
+    VENC_DEBREATHEFFECT_S stDebreathEffect, *pstDebreathEffect = &stDebreathEffect;
+
+    if (pstDebreathCfg == NULL) {
+        APP_PROF_LOG_PRINT(LEVEL_ERROR, "pstDebreathCfg is NULL!\n");
+        return CVI_FAILURE;
+    }
+
+    if (!pstDebreathCfg->bEnable) {
+        APP_PROF_LOG_PRINT(LEVEL_INFO, "VencChn(%d) debreath disabled, skip.\n", VencChn);
+        return CVI_SUCCESS;
+    }
+
+    APP_CHK_RET(CVI_VENC_GetDebreathEffect(VencChn, pstDebreathEffect), "get debreath effect");
+
+    pstDebreathEffect->bEnable      = pstDebreathCfg->bEnable;
+    pstDebreathEffect->s32Strength0 = pstDebreathCfg->s32Strength0;
+    pstDebreathEffect->s32Strength1 = pstDebreathCfg->s32Strength1;
+
+    APP_CHK_RET(CVI_VENC_SetDebreathEffect(VencChn, pstDebreathEffect), "set debreath effect");
+
+    APP_PROF_LOG_PRINT(LEVEL_INFO, "VencChn(%d) debreath set: Strength0=%d Strength1=%d\n",
+        VencChn, pstDebreathCfg->s32Strength0, pstDebreathCfg->s32Strength1);
+
+    return CVI_SUCCESS;
+}
+
 int app_ipcam_Venc_Chn_Attr_Set(VENC_ATTR_S *pstVencAttr, APP_VENC_CHN_CFG_S *pstVencChnCfg)
 {
     pstVencAttr->enType = pstVencChnCfg->enType;
@@ -385,8 +448,8 @@ int app_ipcam_Venc_Chn_Attr_Set(VENC_ATTR_S *pstVencAttr, APP_VENC_CHN_CFG_S *ps
     pstVencAttr->bIsoSendFrmEn = CVI_TRUE;
     pstVencAttr->u32BufSize = pstVencChnCfg->u32StreamBufSize;
     if (pstVencAttr->enType == PT_H264) {
-        pstVencAttr->stAttrH264e.bRcnRefShareBuf = CVI_FALSE;
-        pstVencAttr->stAttrH264e.bSingleLumaBuf = CVI_TRUE;
+        pstVencAttr->stAttrH264e.bRcnRefShareBuf = CVI_TRUE;
+        pstVencAttr->stAttrH264e.bSingleLumaBuf = CVI_FALSE;
     } else if (pstVencAttr->enType == PT_H265) {
         pstVencAttr->stAttrH265e.bRcnRefShareBuf = CVI_TRUE;
     }
@@ -1114,6 +1177,29 @@ static void *Thread_Streaming_Proc(void *pArgs)
         VIDEO_FRAME_INFO_S stVencFrame = {0};
         VENC_CHN_STATUS_S stStatus = {0};
 
+        /* frame (non-bind) mode: pull one frame from VPSS and feed VENC */
+        if (pastVencChnCfg->enBindMode == VENC_BIND_DISABLE) {
+            s32Ret = CVI_VPSS_GetChnFrame(vpssGrp, vpssChn, &stVencFrame, 2000);
+            if (s32Ret != CVI_SUCCESS) {
+                APP_PROF_LOG_PRINT(LEVEL_WARN, "CVI_VPSS_GetChnFrame grp(%d) chn(%d) fail 0x%X\n",
+                                   vpssGrp, vpssChn, s32Ret);
+                usleep(10000);   /* avoid hot spin when VPSS is torn down */
+                continue;
+            }
+            s32Ret = CVI_VENC_SendFrame(VencChn, &stVencFrame, 2000);
+            if (s32Ret == CVI_ERR_VENC_FRC_NO_ENC || s32Ret == CVI_ERR_VENC_BUSY) {
+                /* RC frame skip on non-bind mode: drop this frame */
+                CVI_VPSS_ReleaseChnFrame(vpssGrp, vpssChn, &stVencFrame);
+                continue;
+            } else if (s32Ret != CVI_SUCCESS) {
+                APP_PROF_LOG_PRINT(LEVEL_ERROR, "CVI_VENC_SendFrame chn(%d) fail 0x%X\n", VencChn, s32Ret);
+                CVI_VPSS_ReleaseChnFrame(vpssGrp, vpssChn, &stVencFrame);
+                usleep(10000);
+                continue;
+            }
+            CVI_VPSS_ReleaseChnFrame(vpssGrp, vpssChn, &stVencFrame);
+        }
+
         s32Ret = CVI_VENC_QueryStatus(VencChn, &stStatus);
         if (s32Ret != CVI_SUCCESS) {
             APP_PROF_LOG_PRINT(LEVEL_ERROR, "CVI_VENC_QueryStatus, VencChn(%d) fail\n", VencChn);
@@ -1134,14 +1220,7 @@ static void *Thread_Streaming_Proc(void *pArgs)
             APP_PROF_LOG_PRINT(LEVEL_DEBUG, "CVI_VENC_GetStream, VencChn(%d) cnt(%d), s32Ret = 0x%X timeout:%d \n", VencChn, stStream.u32PackCount, s32Ret, timeout);
             free(stStream.pstPack);
             stStream.pstPack = NULL;
-            if (pastVencChnCfg->enBindMode == VENC_BIND_DISABLE) {
-                CVI_VPSS_ReleaseChnFrame(vpssGrp, vpssChn, &stVencFrame);
-            }
             continue;
-        } else {
-            if (pastVencChnCfg->enBindMode == VENC_BIND_DISABLE) {
-                CVI_VPSS_ReleaseChnFrame(vpssGrp, vpssChn, &stVencFrame);
-            }
         }
 
         if ((1 == stStream.u32PackCount) && (stStream.pstPack[0].u32Len > P_MAX_SIZE)) {
@@ -1435,6 +1514,24 @@ int app_ipcam_Venc_Init(APP_VENC_CHN_E VencIdx)
                 s32Ret = app_ipcam_Venc_Jpeg_Param_Set(VencChn, &pstVencChnCfg->stJpegCodecParam);
                     if (s32Ret != CVI_SUCCESS) {
                     APP_PROF_LOG_PRINT(LEVEL_ERROR,"Venc_%d JPG Param Set failed with 0x%x\n", VencChn, s32Ret);
+                    goto VENC_EXIT1;
+                }
+            }
+
+            /* VENC channel crop: applied to all codec types, takes effect on
+             * the input frame before encoding. Must be set after CreateChn. */
+            s32Ret = app_ipcam_Venc_Crop_Set(VencChn, &pstVencChnCfg->stCropCfg);
+            if (s32Ret != CVI_SUCCESS) {
+                APP_PROF_LOG_PRINT(LEVEL_ERROR, "Venc_%d Crop Set failed with 0x%x\n", VencChn, s32Ret);
+                goto VENC_EXIT1;
+            }
+
+            /* VENC de-breath effect: reduces breathing/flicker artifact.
+             * Only meaningful for H264/H265, applied after CreateChn. */
+            if ((enCodecType == PT_H264) || (enCodecType == PT_H265)) {
+                s32Ret = app_ipcam_Venc_Debreath_Set(VencChn, &pstVencChnCfg->stDebreathCfg);
+                if (s32Ret != CVI_SUCCESS) {
+                    APP_PROF_LOG_PRINT(LEVEL_ERROR, "Venc_%d Debreath Set failed with 0x%x\n", VencChn, s32Ret);
                     goto VENC_EXIT1;
                 }
             }

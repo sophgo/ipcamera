@@ -91,6 +91,24 @@ int Load_Param_Venc(const char *file)
         Venc->astVencChnCfg[i].u32Width  = ini_getl(tmp_section, "width", 0, file);
         Venc->astVencChnCfg[i].u32Height = ini_getl(tmp_section, "height", 0, file);
 
+        Venc->astVencChnCfg[i].stCropCfg.bEnable  = ini_getl(tmp_section, "crop_enable", 0, file);
+        Venc->astVencChnCfg[i].stCropCfg.u32X      = ini_getl(tmp_section, "crop_x", 0, file);
+        Venc->astVencChnCfg[i].stCropCfg.u32Y      = ini_getl(tmp_section, "crop_y", 0, file);
+        Venc->astVencChnCfg[i].stCropCfg.u32Width  = ini_getl(tmp_section, "crop_width", 0, file);
+        Venc->astVencChnCfg[i].stCropCfg.u32Height = ini_getl(tmp_section, "crop_height", 0, file);
+        APP_PROF_LOG_PRINT(LEVEL_INFO, "Venc_chn[%d] crop: bEnable=%d xy=(%d,%d) wh=(%d,%d)\n",
+            i, Venc->astVencChnCfg[i].stCropCfg.bEnable,
+            Venc->astVencChnCfg[i].stCropCfg.u32X, Venc->astVencChnCfg[i].stCropCfg.u32Y,
+            Venc->astVencChnCfg[i].stCropCfg.u32Width, Venc->astVencChnCfg[i].stCropCfg.u32Height);
+
+        Venc->astVencChnCfg[i].stDebreathCfg.bEnable      = ini_getl(tmp_section, "debreath_enable", 0, file);
+        Venc->astVencChnCfg[i].stDebreathCfg.s32Strength0 = ini_getl(tmp_section, "debreath_strength0", 0, file);
+        Venc->astVencChnCfg[i].stDebreathCfg.s32Strength1 = ini_getl(tmp_section, "debreath_strength1", 0, file);
+        APP_PROF_LOG_PRINT(LEVEL_INFO, "Venc_chn[%d] debreath: bEnable=%d Strength0=%d Strength1=%d\n",
+            i, Venc->astVencChnCfg[i].stDebreathCfg.bEnable,
+            Venc->astVencChnCfg[i].stDebreathCfg.s32Strength0,
+            Venc->astVencChnCfg[i].stDebreathCfg.s32Strength1);
+
         ini_gets(tmp_section, "bind_mode", " ", str_name, PARAM_STRING_NAME_LEN, file);
         ret = app_ipcam_Param_Convert_StrName_to_EnumNum(str_name, venc_bind_mode, VENC_BIND_MAX, &enum_num);
         if (ret != CVI_SUCCESS) {
@@ -200,6 +218,14 @@ int Load_Param_Venc(const char *file)
             Venc->astVencChnCfg[i].stRcParam.s32AvbrFrmGap        = ini_getl(tmp_section, "AvbrFrmGap", 0, file);
             Venc->astVencChnCfg[i].stRcParam.s32AvbrPureStillThr  = ini_getl(tmp_section, "AvbrPureStillThr", 0, file);
             Venc->astVencChnCfg[i].stRcParam.s32MaxReEncodeTimes  = ini_getl(tmp_section, "MaxReEncodeTimes", 0, file);
+
+            Venc->astVencChnCfg[i].stH265TransParam.h265CbQpOffset = ini_getl(tmp_section, "h265_cb_qp_offset", -6, file);
+            Venc->astVencChnCfg[i].stH265TransParam.h265CrQpOffset = ini_getl(tmp_section, "h265_cr_qp_offset", -6, file);
+            Venc->astVencChnCfg[i].stH264TransParam.h264ChromaQpOffset = ini_getl(tmp_section, "h264_chroma_qp_offset", -6, file);
+            APP_PROF_LOG_PRINT(LEVEL_INFO, "Venc_chn[%d] h265CbQpOffset=%d h265CrQpOffset=%d h264ChromaQpOffset=%d\n",
+                i, Venc->astVencChnCfg[i].stH265TransParam.h265CbQpOffset,
+                Venc->astVencChnCfg[i].stH265TransParam.h265CrQpOffset,
+                Venc->astVencChnCfg[i].stH264TransParam.h264ChromaQpOffset);
 
             APP_PROF_LOG_PRINT(LEVEL_INFO, "Venc_chn[%d] enRcMode=%d u32BitRate=%d u32MaxBitRate=%d enBindMode=%d bSingleCore=%d\n",
                 i, Venc->astVencChnCfg[i].enRcMode, Venc->astVencChnCfg[i].u32BitRate, Venc->astVencChnCfg[i].u32MaxBitRate,

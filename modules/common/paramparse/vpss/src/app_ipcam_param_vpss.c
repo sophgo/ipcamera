@@ -233,6 +233,38 @@ int Load_Param_Vpss(const char *file)
             if (Vpss->astVpssGrpCfg[grp_idx].aAttachEn[chn_idx]) {
                 Vpss->astVpssGrpCfg[grp_idx].aAttachPool[chn_idx] = ini_getl(tmp_section, "attach_pool", 0, file);
             }
+
+            /* LDC distortion correction.
+             * NOTE: ldc params only take effect when ldc_load_mesh=0 (param-only).
+             * When ldc_load_mesh=1 the calibrated bin encodes all distortion info. */
+            Vpss->astVpssGrpCfg[grp_idx].abLdcEnable[chn_idx] = ini_getl(tmp_section, "ldc_enable", 0, file);
+            Vpss->astVpssGrpCfg[grp_idx].abLdcLoadMesh[chn_idx] = ini_getl(tmp_section, "ldc_load_mesh", 0, file);
+            ini_gets(tmp_section, "ldc_mesh_file", " ",
+                     Vpss->astVpssGrpCfg[grp_idx].aszLdcMeshFile[chn_idx], 128, file);
+            if (Vpss->astVpssGrpCfg[grp_idx].abLdcEnable[chn_idx]) {
+                VPSS_LDC_ATTR_S *pLdc = &Vpss->astVpssGrpCfg[grp_idx].astLdcAttr[chn_idx];
+                pLdc->bEnable = CVI_TRUE;
+                pLdc->stAttr.enRotation = ROTATION_0;
+                if (!Vpss->astVpssGrpCfg[grp_idx].abLdcLoadMesh[chn_idx]) {
+                    pLdc->stAttr.bAspect            = ini_getl(tmp_section, "ldc_aspect", 1, file);
+                    pLdc->stAttr.s32XYRatio         = ini_getl(tmp_section, "ldc_xy_ratio", 50, file);
+                    pLdc->stAttr.s32XRatio          = ini_getl(tmp_section, "ldc_x_ratio", 50, file);
+                    pLdc->stAttr.s32YRatio          = ini_getl(tmp_section, "ldc_y_ratio", 50, file);
+                    pLdc->stAttr.s32CenterXOffset   = ini_getl(tmp_section, "ldc_center_x", 0, file);
+                    pLdc->stAttr.s32CenterYOffset   = ini_getl(tmp_section, "ldc_center_y", 0, file);
+                    pLdc->stAttr.s32DistortionRatio = ini_getl(tmp_section, "ldc_distortion", 50, file);
+                    APP_PROF_LOG_PRINT(LEVEL_INFO,
+                        "[%s] VPSS LDC param-only: aspect=%d xy=%d cx=%d cy=%d dist=%d\n",
+                        tmp_section, pLdc->stAttr.bAspect, pLdc->stAttr.s32XYRatio,
+                        pLdc->stAttr.s32CenterXOffset, pLdc->stAttr.s32CenterYOffset,
+                        pLdc->stAttr.s32DistortionRatio);
+                } else {
+                    APP_PROF_LOG_PRINT(LEVEL_INFO,
+                        "[%s] VPSS LDC load-mesh: file=%s (stAttr params ignored)\n",
+                        tmp_section, Vpss->astVpssGrpCfg[grp_idx].aszLdcMeshFile[chn_idx]);
+                }
+            }
+
             APP_PROF_LOG_PRINT(LEVEL_INFO, "Chn_ID_%d config: sft=%2d dfr=%2d W=%4d H=%4d Depth=%d Mirror=%d Flip=%d V_fmt=%2d P_fmt=%2d\n",
                 chn_idx, pastVpssChnAttr->stFrameRate.s32SrcFrameRate, pastVpssChnAttr->stFrameRate.s32DstFrameRate,
                 pastVpssChnAttr->u32Width, pastVpssChnAttr->u32Height, pastVpssChnAttr->u32Depth, pastVpssChnAttr->bMirror, pastVpssChnAttr->bFlip,

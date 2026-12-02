@@ -10,12 +10,17 @@
 #include "cvi_ae.h"
 #include "cvi_awb.h"
 #include "cvi_sensor.h"
+#include "cvi_gdc.h"
+#include "cvi_comm_gdc.h"
 #include "app_ipcam_vi.h"
 #include "cvi_ispd2.h"
 #include "app_ipcam_paramparse.h"
 #include "app_ipcam_ircut.h"
 #ifdef SUPPORT_ISP_PQTOOL
 #include <dlfcn.h>
+#endif
+#ifdef SUPPORT_PQTOOL_RAWDUMP
+#include "raw_dump.h"
 #endif
 
 
@@ -358,11 +363,31 @@ static CVI_S32 app_ipcam_ISP_ProcInfo_Open(CVI_U32 ProcLogLev)
 #endif
 
 #ifdef SUPPORT_ISP_PQTOOL
+#ifdef SUPPORT_PQTOOL_RAWDUMP
+static CVI_VOID app_ipcam_RawDump_Load(CVI_VOID)
+{
+    if (cvi_raw_dump_init() != 0) {
+        APP_PROF_LOG_PRINT(LEVEL_ERROR, "cvi_raw_dump_init failed\n");
+        return;
+    }
+    APP_PROF_LOG_PRINT(LEVEL_INFO, "cvi_raw_dump_init success\n");
+}
+
+static CVI_VOID app_ipcam_RawDump_Unload(CVI_VOID)
+{
+    cvi_raw_dump_uninit();
+}
+#else
+static CVI_VOID app_ipcam_RawDump_Load(CVI_VOID) {}
+static CVI_VOID app_ipcam_RawDump_Unload(CVI_VOID) {}
+#endif
+
 CVI_VOID app_ipcam_Ispd_Load(CVI_VOID)
 {
     if (!bISPDaemon) {
         isp_daemon2_init(ISPD_CONNECT_PORT);
         APP_PROF_LOG_PRINT(LEVEL_INFO, "Isp_daemon2_init %d success\n", ISPD_CONNECT_PORT);
+        app_ipcam_RawDump_Load();
         bISPDaemon = CVI_TRUE;
     } else {
         APP_PROF_LOG_PRINT(LEVEL_WARN, "%s already loaded\n", ISPD_LIBNAME);
@@ -372,6 +397,7 @@ CVI_VOID app_ipcam_Ispd_Load(CVI_VOID)
 static CVI_VOID app_ipcam_Ispd_Unload(CVI_VOID)
 {
     if (bISPDaemon) {
+        app_ipcam_RawDump_Unload();
         isp_daemon2_uninit();
         bISPDaemon = CVI_FALSE;
     } else {
@@ -924,7 +950,11 @@ int app_ipcam_Vi_Isp_Start(void)
             return s32Ret;
         }
 
-        s32Ret = app_ipcam_Vi_framerate_Set(ViPipe, g_pstViCtx->stSensorCfg.sns_cfg.f32FrameRate[i]);
+        CVI_FLOAT f32Fps = g_pstViCtx->astChnInfo[i].f32Fps;
+        if (f32Fps == -1) {
+            f32Fps = g_pstViCtx->stSensorCfg.sns_cfg.f32FrameRate[i];
+        }
+        s32Ret = app_ipcam_Vi_framerate_Set(ViPipe, f32Fps);
         if (s32Ret != CVI_SUCCESS) {
             APP_PROF_LOG_PRINT(LEVEL_ERROR, "app_ipcam_Vi_framerate_Set failed with %#x!\n", s32Ret);
             return s32Ret;
@@ -1024,6 +1054,33 @@ int app_ipcam_Vi_Chn_Start(void)
 
         s32Ret = CVI_VI_EnableChn(ViPipe, 0);
         APP_IPCAM_CHECK_RET(s32Ret, "CVI_VI_EnableChn(%d) failed!\n", ViPipe);
+
+        /* LDC: must be configured AFTER CVI_VI_EnableChn.
+         * Per owner: CVI_GDC_LoadMesh alone takes effect for VI (it internally
+         * issues the VI LDC ioctl with bEnable=TRUE + mesh handle), so we do
+         * NOT call CVI_VI_SetChnLDCAttr on the load-mesh path.
+         * Param-only path (no bin) falls back to CVI_VI_SetChnLDCAttr. */
+        if (pstChnCfg->bLdcEnable) {
+            if (pstChnCfg->bLdcLoadMesh && strlen(pstChnCfg->szLdcMeshFile) > 1) {
+                MESH_DUMP_ATTR_S stMeshDumpAttr = {0};
+                strncpy(stMeshDumpAttr.binFileName, pstChnCfg->szLdcMeshFile,
+                        sizeof(stMeshDumpAttr.binFileName) - 1);
+                stMeshDumpAttr.enModId = CVI_ID_VI;
+                stMeshDumpAttr.viMeshAttr.pipe = ViPipe;
+                stMeshDumpAttr.viMeshAttr.chn  = 0;
+                s32Ret = CVI_GDC_LoadMesh(&stMeshDumpAttr, &pstChnCfg->stLdcAttr.stAttr);
+                APP_IPCAM_CHECK_RET(s32Ret, "CVI_GDC_LoadMesh(%s) pipe%d failed!\n",
+                                    pstChnCfg->szLdcMeshFile, ViPipe);
+                APP_PROF_LOG_PRINT(LEVEL_INFO, "VI chn%d LDC load mesh(%s) OK\n",
+                                   ViPipe, pstChnCfg->szLdcMeshFile);
+            } else {
+                VI_LDC_ATTR_S stLdcAttr = pstChnCfg->stLdcAttr;
+                stLdcAttr.bEnable = CVI_TRUE;
+                s32Ret = CVI_VI_SetChnLDCAttr(ViPipe, 0, &stLdcAttr);
+                APP_IPCAM_CHECK_RET(s32Ret, "CVI_VI_SetChnLDCAttr(%d) failed!\n", ViPipe);
+                APP_PROF_LOG_PRINT(LEVEL_INFO, "VI chn%d LDC param-only set OK\n", ViPipe);
+            }
+        }
 
     }
     return CVI_SUCCESS;

@@ -272,6 +272,13 @@ config MODULE_PQTOOL
 	help
 		enable pqtool in applicant
 
+config MODULE_PQTOOL_RAWDUMP
+	bool "enable pqtool continuous raw dump"
+	default n
+	depends on MODULE_PQTOOL
+	help
+		enable pqtool continuous raw dump in applicant
+
 config MODULE_RECORD
 	bool "enable module record"
 	default n

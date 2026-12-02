@@ -91,8 +91,9 @@ LIBS-y += -L$(MW_PATH)/lib -lcvi_bin -lvi -lvpss -lvo -lrgn -lgdc -lvenc -lvdec 
 endif
 
 ## PQTOOL
-LIBS-$(CONFIG_MODULE_PQTOOL) += -L$(TOP_DIR)/libsophon/install/libsophon-0.4.9/lib
-LIBS-$(CONFIG_MODULE_PQTOOL) += -Wl,-Bstatic -lcvi_ispd2 -laf -lisp -lbmlib
+# PQTOOL_RAWDUMP 打开时最终 binary 不能全静态（raw dump 运行时 dlopen libbmrt.so），见文件尾部
+LIBS-$(CONFIG_MODULE_PQTOOL) += -Wl,-Bstatic -lcvi_ispd2 -laf -lisp
+LIBS-$(CONFIG_MODULE_PQTOOL_RAWDUMP) += -lraw_dump -Wl,-rpath,/system/lib
 
 LIBS-$(CONFIG_SUPPORT_ATOMIC) += -latomic
 LIBS-y += -L$(MW_PATH)/lib/3rd
@@ -174,7 +175,8 @@ LIBS-$(CONFIG_MODULE_NETWORK) += -L$(WEB_SOCKET_LIB_DIR) -L$(OPENSSL_LIB_DIR) -l
 LIBS-$(CONFIG_MODULE_OTA) += -lapp_ota
 LIBS += $(LIBS-y)
 
-ifeq ($(CONFIG_MODULE_AI), y)
+# AI / PQTOOL_RAWDUMP 需要运行时 dlopen（如 libbmrt.so），不能加 -static，保持 musl 动态链接
+ifneq ($(filter y,$(CONFIG_MODULE_AI) $(CONFIG_MODULE_PQTOOL_RAWDUMP)),)
   LIBS += -Wl,-Bdynamic -ldl -pthread
 else
   ifeq ($(CONFIG_STATIC_COMPILER_SUPPORT), y)
