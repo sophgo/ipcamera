@@ -1,0 +1,12 @@
+Artifacts: /tmp/aov-osd-layout-exrahgy4
+osd_detection: ASan/UBSan PASS
+mode_boundary: ASan/UBSan PASS
+SDK color parser: old ARGB1555 alpha=0; fixed ARGB8888 alpha=255: PASS
+[AOV_OSD] label=NORMAL MODE
+[AOV_OSD] styled mode left, recording datetime right (1552,16); magenta detection boxes enabled
+[AOV_OSD] label=AOV MODE
+[AOV_OSD] label=NORMAL MODE
+[AOV_OSD] label=NORMAL MODE
+[AOV_OSD] styled mode left, recording datetime right (912,16); magenta detection boxes enabled
+OSD left/right alignment, styled mode and independent clock, ARGB box opacity, scaling/clear/retry and 3-region cleanup: PASS
+[AOV_OSD] time attach failed: 0xffffffff

@@ -1,0 +1,11 @@
+{
+  "import_date": "2026-10-30",
+  "target": "ARM32 EABI5 hard-float musl",
+  "former_source": "developer workspace ipcamera_aov/prebuilt; files now bundled in this project",
+  "former_source_commit": "a17ae0c8adee37a58d35954107f2072900a7ff95",
+  "ffmpeg_header_version": "git-2023-04-11-66311bcfe",
+  "ffmpeg_libavutil_license": "LGPL version 2.1 or later",
+  "turbojpeg_embedded_version": "2.1.2 (build 20250427)",
+  "jpeg_license_text_source": "matching SDK OpenCV distribution: share/licenses/opencv4/libjpeg-turbo-LICENSE.md and libjpeg-turbo-README.ijg",
+  "build_source_materials": "not yet archived; see docs/RELEASE_REVIEW.md"
+}

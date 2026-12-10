@@ -1,0 +1,79 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "jigang.wang" <jigang.wang@sophgo.com>
+Date: Fri, 20 Nov 2026 15:30:01 +0800
+Subject: [PATCH] aov: add app gpio segment markers
+
+Add user-space GPIOC16 markers around the STR call:
+
+- Pull GPIO low right before writing "mem" to /sys/power/state.
+- Pull GPIO high immediately after the write returns from STR.
+
+Together with the FSBL/BLDS markers, this splits the oscilloscope waveform
+into FSBL resume, app active, and BLDS suspend-late segments.
+---
+ src/aov_platform.c | 36 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 35 insertions(+), 1 deletion(-)
+
+diff --git a/src/aov_platform.c b/src/aov_platform.c
+index ade99483..d92a67fc 100644
+--- a/src/aov_platform.c
++++ b/src/aov_platform.c
+@@ -28,8 +28,9 @@ static platform_mmio_s g_rtc = {.address = 0x05026000};
+ static platform_mmio_s g_rtc_io = {.address = 0x05027000};
+ static platform_mmio_s g_wdt = {.address = 0x0502d000};
+ static platform_mmio_s g_pinmux = {.address = 0x03001000};
++static platform_mmio_s g_gpio_c = {.address = 0x03022000};
+ static platform_mmio_s *const g_mmio[] = {
+-    &g_rtc_ctrl, &g_rtc, &g_rtc_io, &g_wdt, &g_pinmux
++    &g_rtc_ctrl, &g_rtc, &g_rtc_io, &g_wdt, &g_pinmux, &g_gpio_c
+ };
+ static size_t g_page_size;
+ static uint32_t g_wdt_torr, g_wdt_toc;
+@@ -61,6 +62,28 @@ static void platform_write(const platform_mmio_s *block, unsigned int offset, ui
+     __sync_synchronize();
+ }
+ 
++#define AOV_AWAKE_GPIO_PINMUX_OFFSET 0x1a8
++#define AOV_AWAKE_GPIO_PINMUX_FUNC 0x3
++#define AOV_AWAKE_GPIO_SWPORTA_DR 0x0
++#define AOV_AWAKE_GPIO_SWPORTA_DDR 0x4
++#define AOV_AWAKE_GPIO_BIT (1u << 16)
++
++static void platform_awake_gpio_set(int high)
++{
++    if (!g_pinmux.regs || !g_gpio_c.regs) return;
++
++    platform_write(&g_pinmux, AOV_AWAKE_GPIO_PINMUX_OFFSET, AOV_AWAKE_GPIO_PINMUX_FUNC);
++    platform_write(&g_gpio_c, AOV_AWAKE_GPIO_SWPORTA_DDR,
++                   platform_read(&g_gpio_c, AOV_AWAKE_GPIO_SWPORTA_DDR) |
++                   AOV_AWAKE_GPIO_BIT);
++    uint32_t value = platform_read(&g_gpio_c, AOV_AWAKE_GPIO_SWPORTA_DR);
++    if (high)
++        value |= AOV_AWAKE_GPIO_BIT;
++    else
++        value &= ~AOV_AWAKE_GPIO_BIT;
++    platform_write(&g_gpio_c, AOV_AWAKE_GPIO_SWPORTA_DR, value);
++}
++
+ static int platform_map_registers(void)
+ {
+     long page_size = sysconf(_SC_PAGESIZE);
+@@ -434,6 +457,7 @@ int aov_platform_suspend(void)
+     struct timespec before, after;
+     int have_time = 0;
+     long long active_ms = -1;
++    platform_awake_gpio_set(0);
+     have_time = (clock_gettime(CLOCK_BOOTTIME, &before) == 0);
+     active_ms = (have_time && g_have_last_resume_time) ?
+                 platform_elapsed_ms(&g_last_resume_time, &before) : -1;
+@@ -469,6 +493,7 @@ int aov_platform_suspend(void)
+         close(fd);
+         return -1;
+     }
++    platform_awake_gpio_set(1);
+     int have_resume_time = have_time && clock_gettime(CLOCK_BOOTTIME, &after) == 0;
+     g_wakeup = (aov_wakeup_info_s){
+         .rtc_reason = platform_read(&g_rtc, 0xf8),
+-- 
+2.25.1
+

@@ -1,0 +1,5 @@
+Artifacts: /tmp/aov-recording-datetime-b3iaq6id
+detect_result: ASan/UBSan PASS
+osd_detection: ASan/UBSan PASS
+mode_boundary: ASan/UBSan PASS
+stream_queue: ASan/UBSan PASS

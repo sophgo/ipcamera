@@ -1,0 +1,7 @@
+{"segment": 1, "file": "000001_normal.mp4", "mode": "normal", "frames": 303, "playback": "real_time", "playback_seconds": 10.099, "average_fps": 30.003, "indexed_span_seconds": 10.069, "closed": true, "event": 0}
+{"segment": 2, "file": "000002_aov.mp4", "mode": "aov", "frames": 53, "playback": "real_time", "playback_seconds": 52.713, "average_fps": 1.005, "indexed_span_seconds": 51.714, "closed": true, "event": 0}
+{"segment": 3, "file": "000003_normal.mp4", "mode": "normal", "frames": 573, "playback": "real_time", "playback_seconds": 19.099, "average_fps": 30.002, "indexed_span_seconds": 19.069, "closed": true, "event": 1}
+{"segment": 4, "file": "000004_aov.mp4", "mode": "aov", "frames": 50, "playback": "real_time", "playback_seconds": 49.433, "average_fps": 1.011, "indexed_span_seconds": 48.434, "closed": true, "event": 1}
+{"segment": 5, "file": "000005_normal.mp4", "mode": "normal", "frames": 609, "playback": "real_time", "playback_seconds": 20.299, "average_fps": 30.001, "indexed_span_seconds": 20.269, "closed": true, "event": 2}
+{"segment": 6, "file": "000006_aov.mp4", "mode": "aov", "frames": 18, "playback": "real_time", "playback_seconds": 18.2, "average_fps": 0.989, "indexed_span_seconds": 17.2, "closed": true, "event": 2}
+{"segment": 7, "file": "000007_normal.mp4", "mode": "normal", "frames": 582, "playback": "real_time", "playback_seconds": 19.399, "average_fps": 30.002, "indexed_span_seconds": 19.368, "closed": true, "event": 3}

@@ -1,0 +1,9 @@
+flowchart TD
+    Init["初始化"] --> Startup["启动 HIGH 采集"]
+    Startup -->|连续无人达 300 帧，无按键保持| LOW["LOW：单帧检测与录像"]
+    Startup -->|启动完成，需按键事件保持| HIGH["HIGH：持续检测与 30fps 录像"]
+    LOW -->|无事件，帧与资源处理完毕| STR["STR 休眠"]
+    STR -->|TIMER| LOW
+    STR -->|BUTTON1| HIGH
+    LOW -->|人形 / BUTTON1| HIGH
+    HIGH -->|按键释放，有效无人 5 秒| LOW

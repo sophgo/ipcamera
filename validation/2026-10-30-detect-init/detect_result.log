@@ -1,0 +1,28 @@
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+detector create/model/threshold failures, cleanup and reinitialization: PASS
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_DETECT] detect deinit done
+main rejects threshold failure before recording/workers and cleans media/platform: PASS
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect deinit done
+detector owned boxes/scores, count cap, coordinates, empty/error metadata cleanup: PASS
+[AOV_DETECT][ERR] TDL_CreateHandle failed
+[AOV_DETECT][ERR] detect not initialized
+[AOV_DETECT][ERR] TDL_OpenModel failed: -5 (path: person.bmodel)
+[AOV_DETECT][ERR] detect not initialized
+[AOV_DETECT][ERR] TDL_SetModelThreshold failed: -7
+[AOV_DETECT][ERR] detect not initialized
+[AOV_DETECT][ERR] TDL_SetModelThreshold failed: -7
+[AOV_MAIN][ERR] detect init failed
+[AOV_DETECT][ERR] TDL_Detection failed: -7

@@ -1,0 +1,8 @@
+flowchart TD
+    Pause["暂停业务线程"] --> Drain["排完已复制录像与旧媒体帧"]
+    Drain --> Stop["停止 VPSS 任务"]
+    Stop --> Finish["补写 LOW 缓存并关闭旧段"]
+    Finish --> OSD["刷新模式与时间，清框"]
+    OSD --> Start["重建 VPSS 任务并请求 IDR"]
+    Start --> Fresh["过滤旧采集帧，接受新 IDR"]
+    Fresh --> Run["恢复业务"]

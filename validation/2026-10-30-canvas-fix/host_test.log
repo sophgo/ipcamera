@@ -1,0 +1,13 @@
+Sources:
+/data/jigang.wang/cv184x_v6.3.2_branch_aov/osdrv/interdrv/vpss/driver/vpss_rgn_ctrl.c SHA256=1a6e0d07d6c1cc3cb120fae0b35fe7dcc50996cd6116ad43e2d2639d449d3717
+/data/jigang.wang/cv184x_v6.3.2_branch_aov/osdrv/interdrv/rgn/driver/rgn.c SHA256=7b7053c4b64ee722338d2ae36d7dab87414cd899f39ce5cd421f4a5a11a17ddd
+Build: gcc -D_GNU_SOURCE -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -pthread -I/tmp/aov-sdk-canvas-o4dhioz5 /data/jigang.wang/cv184x_v6.3.2_branch_aov/ipcamera/tests/sdk_canvas_test.c -o /tmp/aov-sdk-canvas-o4dhioz5/canvas_test
+
+
+Build exit: 0
+normal canvas: stopped stale references released; running/queued BUSY and input guards retained PASS
+compressed canvas: stopped stale references released; running/queued BUSY and input guards retained PASS
+query waits for stop transaction; stopped acquisition then succeeds PASS
+
+
+Test exit: 0

@@ -1,0 +1,2 @@
+# Unified diff context contains required spaces before tabs and blank lines.
+*.patch -whitespace

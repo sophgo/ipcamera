@@ -1,0 +1,12 @@
+file,mode,open_reason,frames,playback_seconds,start_session_seconds
+000001_30fps.mp4,normal,startup,1483,49.432000,0.0
+000002_1fps.mp4,aov,no_target,34,33.464000,49.673
+000003_30fps.mp4,normal,person,174,5.799000,82.364
+000004_1fps.mp4,aov,no_target,69,69.733000,88.404
+000005_30fps.mp4,normal,person,267,8.899000,157.43
+000006_1fps.mp4,aov,no_target,95,95.566000,166.57
+000007_30fps.mp4,normal,person,1101,36.699000,261.397
+000008_1fps.mp4,aov,no_target,124,124.733000,298.404
+000009_30fps.mp4,normal,person,315,10.499000,422.397
+000010_1fps.mp4,aov,no_target,15,15.000000,433.137
+000011_30fps.mp4,normal,button,114,3.799000,447.615

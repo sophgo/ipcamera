@@ -1,0 +1,32 @@
+wakeup: ASan/UBSan PASS
+platform_wakeup: ASan/UBSan PASS
+pq_load: ASan/UBSan PASS
+pipeline_cleanup: ASan/UBSan PASS
+detect_result: ASan/UBSan PASS
+osd_detection: ASan/UBSan PASS
+mode_boundary: ASan/UBSan PASS
+stream_input: ASan/UBSan PASS
+stream_queue: ASan/UBSan PASS
+1000 MP4 segments across 20 sessions (mode switches and duration rotation), ENOSPC cleanup and reinit: fd baseline=3, recording=6, shutdown=3 PASS
+wrap: 300 frames, 10 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+wide: 300 frames, 10 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+backlog: 300 frames, 11 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+reset: 300 frames, 10 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+gap: 300 frames, 11 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+tiny: 300 frames, 300 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+wall_step: 300 frames, 10 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+low_real: 6 frames, 6 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+low_regular: 6 frames, 6 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+low_lapse: 6 frames, 6 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+mixed: 66 frames, 9 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+partial: 6 frames, 6 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+partial1: 1 frames, 1 fragments; sample durations, FPS, timestamps, IDR, index and decode PASS
+LOW batch: 120 frames; RAM batching, filenames, timing, size and decode PASS
+LOW switch: 11 frames; RAM batching, filenames, timing, size and decode PASS
+LOW parameters: 20 frames; RAM batching, filenames, timing, size and decode PASS
+LOW partial: 30 frames; RAM batching, filenames, timing, size and decode PASS
+LOW large: 24 frames; RAM batching, filenames, timing, size and decode PASS
+LOW config: 6 frames; RAM batching, filenames, timing, size and decode PASS
+LOW error: ENOSPC during batch, pending memory/fd cleanup and reinit PASS
+Artifacts: /tmp/aov-record-regression-3ug77z86
+MP4 tail edit, bounds, malformed boxes and field isolation: ASan/UBSan PASS

@@ -1,0 +1,176 @@
+From ebcb286cf7c28839e33e548b4e0c77f283bba15a Mon Sep 17 00:00:00 2001
+From: "jigang.wang" <jigang.wang@sophgo.com>
+Date: Mon, 23 Nov 2026 13:44:31 +0800
+Subject: [PATCH] [test](power): trim USB/ETH/SARADC from CV184X AOV
+ spinor config
+
+[Description ]:
+Disable unused USB, Ethernet, USB WiFi, USB gadget/UVC/HID and SARADC
+options from the CV184X spinor defconfig used by the AOV test board.
+The AOV low-power demo does not need these interfaces during ordinary
+timer wake cycles, and removing them keeps their drivers out of the
+kernel PM path.
+
+[Root cause  ]:
+On the AOV STR loop, USB device resume dominated the kernel resume path
+at roughly 63 ms and Ethernet added about 8 ms. Closing USB also requires
+closing CVI_SARADC because CV184X SDK issue CV184XSDK-1056 documents that
+USB and SARADC share an upper clock; with USB disabled, leaving SARADC
+enabled can hang when the ADC driver accesses its registers.
+
+[Jira id     ]: CV184XSDK-1056
+[Chip project]: CV184X
+[Confirm test]:
+Kernel defconfig and generated .config were checked to ensure
+CONFIG_USB_SUPPORT, CONFIG_STMMAC_ETH, CONFIG_RTL8188FU and
+CONFIG_CVI_SARADC are not set. Board dmesg showed USB and Ethernet PM
+callbacks disappeared, resume of devices dropped from about 80 ms to
+about 7 ms, and KREM dropped from about 82 ms to about 8 ms.
+
+[Side effects]:
+This is an AOV test-board trim. Linux USB host/gadget/UVC/HID, USB WiFi,
+Ethernet and SARADC are unavailable after applying it. ROM/FSBL/U-Boot SD
+or USB download paths are not controlled by this Linux defconfig patch.
+
+Change-Id: Ia66c9cc14f818fb21e54c07a288aef83bd5160ae
+---
+ .../cv184x_wevb_spinor_spinand_arm_defconfig  | 93 +++++++++----------
+ 1 file changed, 46 insertions(+), 47 deletions(-)
+
+diff --git a/boards/default/linux/cv184x_wevb_spinor_spinand_arm_defconfig b/boards/default/linux/cv184x_wevb_spinor_spinand_arm_defconfig
+index ad08d0dd..85c72b44 100644
+--- a/boards/default/linux/cv184x_wevb_spinor_spinand_arm_defconfig
++++ b/boards/default/linux/cv184x_wevb_spinor_spinand_arm_defconfig
+@@ -118,12 +118,14 @@ CONFIG_NETDEVICES=y
+ # CONFIG_NET_VENDOR_SOLARFLARE is not set
+ # CONFIG_NET_VENDOR_SMSC is not set
+ # CONFIG_NET_VENDOR_SOCIONEXT is not set
+-CONFIG_STMMAC_ETH=y
++# CONFIG_STMMAC_ETH is not set
++# CONFIG_STMMAC_PLATFORM is not set
+ # CONFIG_DWMAC_GENERIC is not set
++# CONFIG_DWMAC_CVITEK is not set
+ # CONFIG_NET_VENDOR_SYNOPSYS is not set
+ # CONFIG_NET_VENDOR_VIA is not set
+ # CONFIG_NET_VENDOR_WIZNET is not set
+-CONFIG_CVITEK_PHY=y
++# CONFIG_CVITEK_PHY is not set
+ # CONFIG_WLAN_VENDOR_ADMTEK is not set
+ # CONFIG_WLAN_VENDOR_ATH is not set
+ # CONFIG_WLAN_VENDOR_ATMEL is not set
+@@ -134,7 +136,7 @@ CONFIG_CVITEK_PHY=y
+ # CONFIG_WLAN_VENDOR_MARVELL is not set
+ # CONFIG_WLAN_VENDOR_MEDIATEK is not set
+ # CONFIG_WLAN_VENDOR_RALINK is not set
+-CONFIG_RTL8188FU=m
++# CONFIG_RTL8188FU is not set
+ # CONFIG_WLAN_VENDOR_RSI is not set
+ # CONFIG_WLAN_VENDOR_ST is not set
+ # CONFIG_WLAN_VENDOR_TI is not set
+@@ -269,57 +271,54 @@ CONFIG_CHR_DEV_SG=y
+ 
+ 
+ 
+-CONFIG_USB_SUPPORT=y
+-CONFIG_USB=y
+-CONFIG_USB_DWC2=y
+-CONFIG_USB_CONFIGFS=y
+-CONFIG_USB_LIBCOMPOSITE=y
+-CONFIG_USB_ROLE_SWITCH=y
+-CONFIG_USB_DWC2_DUAL_ROLE=y
++# CONFIG_USB_SUPPORT is not set
++# CONFIG_USB is not set
++# CONFIG_USB_DWC2 is not set
++# CONFIG_USB_CONFIGFS is not set
++# CONFIG_USB_LIBCOMPOSITE is not set
++# CONFIG_USB_ROLE_SWITCH is not set
++# CONFIG_USB_DWC2_DUAL_ROLE is not set
+ CONFIG_SCSI=y
+ CONFIG_BLK_DEV_SD=y
+-CONFIG_USB_STORAGE=y
++# CONFIG_USB_STORAGE is not set
+ #uvc config
+-CONFIG_USB_VIDEO_CLASS=y
+-CONFIG_MEDIA_USB_SUPPORT=y
++# CONFIG_USB_VIDEO_CLASS is not set
++# CONFIG_MEDIA_USB_SUPPORT is not set
+ #input config
+ CONFIG_INPUT=y
+ CONFIG_INPUT_EVDEV=y
+-CONFIG_HID_GENERIC=y
+-CONFIG_HID=y
+-CONFIG_USB_HID=y
++# CONFIG_HID_GENERIC is not set
++# CONFIG_HID is not set
++# CONFIG_USB_HID is not set
+ 
+ #device
+-CONFIG_USB_GADGET=y
+-CONFIG_USB_LIBCOMPOSITE=y
+-CONFIG_USB_CONFIGFS=y
+-CONFIG_USB_CONFIGFS_F_FS=y
+-CONFIG_USB_F_ACM=y
+-CONFIG_USB_F_SS_LB=y
+-CONFIG_USB_U_SERIAL=y
+-CONFIG_USB_U_ETHER=y
+-CONFIG_USB_U_AUDIO=y
+-CONFIG_USB_F_SERIAL=y
+-CONFIG_USB_F_ECM=y
+-CONFIG_USB_F_EEM=y
+-CONFIG_USB_F_RNDIS=y
+-CONFIG_USB_ETH_RNDIS=y
+-CONFIG_USB_U_ETHER=y
+-CONFIG_USB_F_MASS_STORAGE=y
+-CONFIG_USB_CONFIGFS_MASS_STORAGE=y
+-CONFIG_USB_F_UAC1=y
+-CONFIG_USB_F_UVC=y
+-CONFIG_USB_UAS=y
+-CONFIG_U_SERIAL_CONSOLE=y
+-CONFIG_USB_CONFIGFS_SERIAL=y
+-CONFIG_USB_CONFIGFS_ACM=y
+-CONFIG_USB_CONFIGFS_ECM=y
+-CONFIG_USB_CONFIGFS_RNDIS=y
+-CONFIG_USB_CONFIGFS_EEM=y
+-CONFIG_USB_CONFIGFS_F_LB_SS=y
+-CONFIG_USB_CONFIGFS_F_UAC1=y
+-CONFIG_USB_CONFIGFS_F_UVC=y
+-CONFIG_USB_CONFIGFS_UEVENT=y
++# CONFIG_USB_GADGET is not set
++# CONFIG_USB_CONFIGFS_F_FS is not set
++# CONFIG_USB_F_ACM is not set
++# CONFIG_USB_F_SS_LB is not set
++# CONFIG_USB_U_SERIAL is not set
++# CONFIG_USB_U_ETHER is not set
++# CONFIG_USB_U_AUDIO is not set
++# CONFIG_USB_F_SERIAL is not set
++# CONFIG_USB_F_ECM is not set
++# CONFIG_USB_F_EEM is not set
++# CONFIG_USB_F_RNDIS is not set
++# CONFIG_USB_ETH_RNDIS is not set
++# CONFIG_USB_F_MASS_STORAGE is not set
++# CONFIG_USB_CONFIGFS_MASS_STORAGE is not set
++# CONFIG_USB_F_UAC1 is not set
++# CONFIG_USB_F_UVC is not set
++# CONFIG_USB_UAS is not set
++# CONFIG_U_SERIAL_CONSOLE is not set
++# CONFIG_USB_CONFIGFS_SERIAL is not set
++# CONFIG_USB_CONFIGFS_ACM is not set
++# CONFIG_USB_CONFIGFS_ECM is not set
++# CONFIG_USB_CONFIGFS_RNDIS is not set
++# CONFIG_USB_CONFIGFS_EEM is not set
++# CONFIG_USB_CONFIGFS_F_LB_SS is not set
++# CONFIG_USB_CONFIGFS_F_UAC1 is not set
++# CONFIG_USB_CONFIGFS_F_UVC is not set
++# CONFIG_USB_CONFIGFS_UEVENT is not set
+ CONFIG_DMA_ENGINE=y
+ CONFIG_DMA_OF=y
+ 
+@@ -329,7 +328,7 @@ CONFIG_ION_CVITEK=y
+ CONFIG_RC_CORE=y
+ CONFIG_CVI_IRRX=y
+ CONFIG_IIO=y
+-CONFIG_CVI_SARADC=y
++# CONFIG_CVI_SARADC is not set
+ CONFIG_INPUT_MATRIXKMAP=y
+ CONFIG_CVI_KEYSCAN=y
+ CONFIG_CVI_WIEGAND=y

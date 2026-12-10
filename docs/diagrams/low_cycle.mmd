@@ -1,0 +1,18 @@
+flowchart TD
+    Wake["进入 LOW 或 TIMER 恢复"] --> Time["独立刷新录像日期时间"]
+    Time --> AIFrame["获取 AI 帧，执行检测"]
+    AIFrame --> ReleaseAI["复制结果，释放 AI 帧，更新或清除框"]
+    ReleaseAI --> Stream["获取 VENC 码流，校验新帧与 IDR"]
+    Stream --> Buffer["复制编码字节与时间到自有 RAM"]
+    Buffer --> Batch{"需要批写?"}
+    Batch -->|是| Write["封装与写卡同步"]
+    Batch -->|否| ReleaseStream["释放 VENC 码流"]
+    Write --> ReleaseStream
+    ReleaseStream --> Event{"有人或 BUTTON1?"}
+    Event -->|是| High["补写旧段，切换 HIGH"]
+    Event -->|否| Prepare["首次 LOW 收敛连续采集，普通轮请求下次 IDR"]
+    Prepare --> UART["尝试排空串口，已空立即继续"]
+    UART --> Pending{"等待期间出现按键?"}
+    Pending -->|是| High
+    Pending -->|否| STR["进入 STR；串口超时或检查失败也继续"]
+    STR --> Wake

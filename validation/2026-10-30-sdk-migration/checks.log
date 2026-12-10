@@ -1,0 +1,8 @@
+State/OSD/PQ source identity: PASS
+Old/new actual AE validator disassembly identical: PASS
+Packaged DTB base.memory-region: old present, new absent
+Extracted actual VPSS query: 5 OSAL/MMIO mock cases ASan/UBSan PASS
+Updated local links: 80 PASS
+Git diff --check: PASS
+SDK source worktrees: no modifications
+Application/install SHA256 unchanged: e22f62b98f2ac2e66fd627474b50fc941d4d46efec942ac288f6095599f1c948

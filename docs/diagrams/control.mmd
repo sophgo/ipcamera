@@ -1,0 +1,10 @@
+flowchart TD
+    Timer["WDT 周期唤醒"] --> Platform["aov_platform / aov_wakeup"]
+    Button["BUTTON1: 按下低电平"] --> Platform
+    Platform --> State["aov_state: 唯一模式控制者"]
+    Detect["有效检测结果"] --> State
+    State --> Capture["VI / VPSS / VENC 模式控制"]
+    State --> Boundary["录像与 OSD 模式边界"]
+    State --> Suspend["串口排空尝试 / STR"]
+    Suspend --> BSP["配套内核 / RTOS 与固件 / 电源管理"]
+    BSP --> Platform

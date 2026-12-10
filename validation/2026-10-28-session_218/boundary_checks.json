@@ -1,0 +1,100 @@
+[
+  {
+    "from": "000001_normal.mp4",
+    "to": "000002_aov.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 304,
+    "nominal_tail_overlap_ms": -274
+  },
+  {
+    "from": "000002_aov.mp4",
+    "to": "000003_normal.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 2194,
+    "nominal_tail_overlap_ms": 2806
+  },
+  {
+    "from": "000003_normal.mp4",
+    "to": "000004_aov.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 271,
+    "nominal_tail_overlap_ms": -240
+  },
+  {
+    "from": "000004_aov.mp4",
+    "to": "000005_normal.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 3194,
+    "nominal_tail_overlap_ms": 1806
+  },
+  {
+    "from": "000005_normal.mp4",
+    "to": "000006_aov.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 304,
+    "nominal_tail_overlap_ms": -274
+  },
+  {
+    "from": "000006_aov.mp4",
+    "to": "000007_normal.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 3228,
+    "nominal_tail_overlap_ms": 1772
+  },
+  {
+    "from": "000007_normal.mp4",
+    "to": "000008_aov.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 338,
+    "nominal_tail_overlap_ms": -308
+  },
+  {
+    "from": "000008_aov.mp4",
+    "to": "000009_normal.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 1227,
+    "nominal_tail_overlap_ms": 3773
+  },
+  {
+    "from": "000009_normal.mp4",
+    "to": "000010_aov.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 271,
+    "nominal_tail_overlap_ms": -241
+  },
+  {
+    "from": "000010_aov.mp4",
+    "to": "000011_aov.mp4",
+    "mode_change": false,
+    "last_capture_to_next_ms": 5000,
+    "nominal_tail_overlap_ms": 0
+  },
+  {
+    "from": "000011_aov.mp4",
+    "to": "000012_aov.mp4",
+    "mode_change": false,
+    "last_capture_to_next_ms": 4999,
+    "nominal_tail_overlap_ms": 0
+  },
+  {
+    "from": "000012_aov.mp4",
+    "to": "000013_normal.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 4194,
+    "nominal_tail_overlap_ms": 805
+  },
+  {
+    "from": "000013_normal.mp4",
+    "to": "000014_aov.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 304,
+    "nominal_tail_overlap_ms": -274
+  },
+  {
+    "from": "000014_aov.mp4",
+    "to": "000015_normal.mp4",
+    "mode_change": true,
+    "last_capture_to_next_ms": 3627,
+    "nominal_tail_overlap_ms": 1373
+  }
+]

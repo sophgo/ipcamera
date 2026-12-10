@@ -1,0 +1,8 @@
+aov_demo: OK
+aov_v1.1.bin: OK
+yolov8n_det_monitor_person_256_448_INT8_cv184x.bmodel: OK
+GO_FONT_LICENSE.txt: OK
+run_aov_demo.sh: OK
+run_aov_debug.sh: OK
+collect_aov_diag.sh: OK
+verify_button_wakeup.sh: OK

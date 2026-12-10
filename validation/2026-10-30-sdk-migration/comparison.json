@@ -1,0 +1,105 @@
+{
+  "old": {
+    "ipcamera": {
+      "head": "55e5b6dc12680a3fb260fc4c1f9e988808c4dbff"
+    },
+    "osdrv": {
+      "head": "df348c76276f986b4d92c92790f70684b441f8de"
+    },
+    "cvi_mpi": {
+      "head": "da8ac5a098b69812f24dbd0ac667cac6e25ff2f7"
+    },
+    "build": {
+      "head": "a70a64055a2a0cd22ec563a1975d358a81f4f328"
+    },
+    "linux_5.10": {
+      "head": "cd5b7003c5dab3d85a766ccac55842c5624db02b"
+    },
+    "tdl_sdk": {
+      "head": "eb0b153d5477a01b0b9f55b0dee4f2ef5039df11"
+    },
+    "files": {
+      "ipcamera/src/aov_state.c": {
+        "bytes": 32980,
+        "sha256": "5c0a951b1fa0d7a99daebb4977ab47290dfe695749c4aba2cda0c293266ea4f0"
+      },
+      "ipcamera/src/aov_osd.c": {
+        "bytes": 12090,
+        "sha256": "4d834c7a8cff65370de0f2fcd2b500915c745af0e7445164fc98740a7594b8be"
+      },
+      "ipcamera/resources/isp/aov_v1.1.bin": {
+        "bytes": 135333,
+        "sha256": "c81886a15165fd5ed75a7185f63aca91516e71dbddb131f693f1d236d84b4265"
+      },
+      "cvi_mpi/lib/libae.a": {
+        "bytes": 647750,
+        "sha256": "e9c84a5e38a5f012112cd41a6ee2a72fbcf62020b1f5238c12133f72752113c9"
+      },
+      "install/soc_cv1842cp_wevb_0015a_spinor/boot.spinor": {
+        "bytes": 2459368,
+        "sha256": "e42e24204325d882457e015398686031c62d3c766821b968e923cfaeaf294fc4"
+      },
+      "install/soc_cv1842cp_wevb_0015a_spinor/rootfs/system/ko/cv184x_rgn.ko": {
+        "bytes": 38608,
+        "sha256": "514cf7964dde7b9ac40a48f9baf45539d52c5e72096de67c3c0d74e92bb3f2e6"
+      },
+      "install/soc_cv1842cp_wevb_0015a_spinor/rootfs/system/ko/cv184x_vpss.ko": {
+        "bytes": 138412,
+        "sha256": "d912e863eefbddaf6f7d3f8f4ba388d5584f13573b45784e1c99a1da0bb28aef"
+      }
+    },
+    "base_memory_region_present": true
+  },
+  "new": {
+    "ipcamera": {
+      "head": "55e5b6dc12680a3fb260fc4c1f9e988808c4dbff"
+    },
+    "osdrv": {
+      "head": "d6cf34ae477f0c48ea9a6337338382155c85fa29"
+    },
+    "cvi_mpi": {
+      "head": "256ff2063a87de9308888e5e75957bca0d4a7b70"
+    },
+    "build": {
+      "head": "43d767ce97e906fe5280b87a98d6336a9de4d276"
+    },
+    "linux_5.10": {
+      "head": "0ebf8b3ff2069992c4233ef41bc291800f37efed"
+    },
+    "tdl_sdk": {
+      "head": "6b0e4f16386334fcbfdeba88ec6edea25ff27f2a"
+    },
+    "files": {
+      "ipcamera/src/aov_state.c": {
+        "bytes": 32980,
+        "sha256": "5c0a951b1fa0d7a99daebb4977ab47290dfe695749c4aba2cda0c293266ea4f0"
+      },
+      "ipcamera/src/aov_osd.c": {
+        "bytes": 12090,
+        "sha256": "4d834c7a8cff65370de0f2fcd2b500915c745af0e7445164fc98740a7594b8be"
+      },
+      "ipcamera/resources/isp/aov_v1.1.bin": {
+        "bytes": 135333,
+        "sha256": "c81886a15165fd5ed75a7185f63aca91516e71dbddb131f693f1d236d84b4265"
+      },
+      "cvi_mpi/lib/libae.a": {
+        "bytes": 666418,
+        "sha256": "e779bf31aef89d49a1399083259708d24f8d12085f356ebe69ba4af4bdd3ee3a"
+      },
+      "install/soc_cv1842cp_wevb_0015a_spinor/boot.spinor": {
+        "bytes": 2637744,
+        "sha256": "cd8de29bcdea0aefdf42a78671960b782a239066c85791501248b54c62c7e8c7"
+      },
+      "install/soc_cv1842cp_wevb_0015a_spinor/rootfs/system/ko/cv184x_rgn.ko": {
+        "bytes": 38412,
+        "sha256": "2a07b88d2d1cf03811a224fba10eeb6a3d1c40e56e9c58d71c7726040e016fd3"
+      },
+      "install/soc_cv1842cp_wevb_0015a_spinor/rootfs/system/ko/cv184x_vpss.ko": {
+        "bytes": 141336,
+        "sha256": "ca569ba798fd45c29d85daad3df9d8373872abe19999914fe6b5b4f58ff23af2"
+      }
+    },
+    "base_memory_region_present": false
+  },
+  "ae_validator_machine_code_identical": true
+}

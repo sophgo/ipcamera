@@ -1,0 +1,11 @@
+{
+  "session": "/tmp/aov-board-218-32_6_m85/session_218_194312382320_0",
+  "segments": 15,
+  "total_frames": 1716,
+  "aov_frames": 57,
+  "normal_frames": 1659,
+  "boot_span_ms": 341910,
+  "button_entries": 6,
+  "all_osd_frames_checked": true,
+  "max_osd_pixel_mismatch": 0.0
+}

@@ -1,0 +1,197 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "jigang.wang" <jigang.wang@sophgo.com>
+Date: Fri, 20 Nov 2026 15:30:00 +0800
+Subject: [PATCH] aov: add fsbl segmented gpio markers
+
+Add GPIOC16 markers for AOV STR oscilloscope measurement:
+
+- FSBL warm resume pulls GPIO high near platform setup entry.
+- FSBL pulls GPIO low right before jumping back to warmboot entry.
+- BLDS pulls GPIO high near final suspend request, then low again after a
+  short pulse so the next resume edge does not merge with suspend.
+- FSBL builds refresh the embedded BLDS binary automatically for suspend
+  configs, so FIP does not silently keep an old blds.bin.
+
+This patch is for internal measurement only.
+---
+ Makefile                                  |  4 ++
+ blds/blds_main.c                         | 67 ++++++++++++++++++++++++++++++++
+ plat/cvitek/cv184x/common/cv_bl2_setup.c | 36 +++++++++++++++++
+ 3 files changed, 107 insertions(+)
+
+diff --git a/Makefile b/Makefile
+index 49a3f98..bd87d22 100644
+--- a/Makefile
++++ b/Makefile
+@@ -493,6 +493,10 @@ $(eval $(call MAKE_BL,ds))
+ 
+ blds-update: blds-build
+ 	cp ${BUILD_PLAT}/blds.bin $(CURDIR)/test/${CHIP_ARCH}/blds.bin
++
++ifeq ($(SUSPEND), y)
++all: blds-update
++endif
+ ################################################################################
+ # Build BL31
+ ################################################################################
+diff --git a/blds/blds_main.c b/blds/blds_main.c
+index ba25705..43715a8 100644
+--- a/blds/blds_main.c
++++ b/blds/blds_main.c
+@@ -10,6 +10,34 @@
+ #include <blds.h>
+ #include <console.h>
+ 
++void console_puts(char *str);
++
++static void console_put_u32(uint32_t value)
++{
++	char buf[10];
++	int i = 0;
++
++	if (value == 0) {
++		console_putc('0');
++		return;
++	}
++
++	while (value != 0) {
++		buf[i++] = '0' + value % 10;
++		value /= 10;
++	}
++
++	while (i > 0)
++		console_putc(buf[--i]);
++}
++
++static void console_put_time(char *tag, uint32_t time_ms)
++{
++	console_puts(tag);
++	console_put_u32(time_ms);
++	console_putc('\n');
++}
++
+ void rtc_clr_ddr_pwrok(void)
+ {
+ 	mmio_clrbits_32(REG_RTC_BASE + RTC_PG_REG, 0x00000001);
+@@ -20,6 +48,44 @@ void rtc_clr_rmio_pwrok(void)
+ 	mmio_clrbits_32(REG_RTC_BASE + RTC_PG_REG, 0x00000002);
+ }
+ 
++#define AOV_AWAKE_GPIO_PINMUX_REG 0x030011A8
++#define AOV_AWAKE_GPIO_BASE 0x03022000
++#define AOV_AWAKE_GPIO_SWPORTA_DR 0x0
++#define AOV_AWAKE_GPIO_SWPORTA_DDR 0x4
++#define AOV_AWAKE_GPIO_BIT (0x1U << 16)
++
++static void aov_awake_gpio_init(void)
++{
++	mmio_write_32(AOV_AWAKE_GPIO_PINMUX_REG, 0x3);
++	mmio_setbits_32(AOV_AWAKE_GPIO_BASE + AOV_AWAKE_GPIO_SWPORTA_DDR,
++			AOV_AWAKE_GPIO_BIT);
++}
++
++static void aov_awake_gpio_set_high(void)
++{
++	aov_awake_gpio_init();
++	mmio_setbits_32(AOV_AWAKE_GPIO_BASE + AOV_AWAKE_GPIO_SWPORTA_DR,
++			AOV_AWAKE_GPIO_BIT);
++}
++
++static void aov_awake_gpio_set_low(void)
++{
++	aov_awake_gpio_init();
++	mmio_clrbits_32(AOV_AWAKE_GPIO_BASE + AOV_AWAKE_GPIO_SWPORTA_DR,
++			AOV_AWAKE_GPIO_BIT);
++}
++
++static void aov_awake_gpio_mark_suspend(void)
++{
++	aov_awake_gpio_set_high();
++	console_put_time("BS:", read_time_ms());
++	udelay(100);
++	aov_awake_gpio_set_low();
++	console_put_time("GL:", read_time_ms());
++
++	console_flush();
++}
++
+ #ifndef SUSPEND_USE_WDG_RST
+ void rtc_req_suspend(void)
+ {
+@@ -38,6 +104,7 @@ void rtc_req_suspend(void)
+         mmio_write_32(REG_RTC_BASE + RTC_EN_SUSPEND_REQ, 0x01);
+         while (mmio_read_32(REG_RTC_BASE + RTC_EN_SUSPEND_REQ) != 0x01)
+                 ;
++	aov_awake_gpio_mark_suspend();
+         while (1) {
+             /* Send suspend request to RTC */
+             mmio_write_32(REG_RTC_CTRL_BASE + RTC_CTRL0, 0x00800080);
+diff --git a/plat/cvitek/cv184x/common/cv_bl2_setup.c b/plat/cvitek/cv184x/common/cv_bl2_setup.c
+index 9dcef25..350220f 100644
+--- a/plat/cvitek/cv184x/common/cv_bl2_setup.c
++++ b/plat/cvitek/cv184x/common/cv_bl2_setup.c
+@@ -385,6 +385,34 @@ static void ddr_resume(void)
+ 	ddr_sys_resume();
+ }
+ 
++#define AOV_AWAKE_GPIO_PINMUX_REG 0x030011A8
++#define AOV_AWAKE_GPIO_BASE 0x03022000
++#define AOV_AWAKE_GPIO_SWPORTA_DR 0x0
++#define AOV_AWAKE_GPIO_SWPORTA_DDR 0x4
++#define AOV_AWAKE_GPIO_BIT BIT(16)
++
++static void aov_awake_gpio_init(void)
++{
++	mmio_write_32(AOV_AWAKE_GPIO_PINMUX_REG, 0x3);
++	mmio_setbits_32(AOV_AWAKE_GPIO_BASE + AOV_AWAKE_GPIO_SWPORTA_DDR,
++			AOV_AWAKE_GPIO_BIT);
++}
++
++static void aov_awake_gpio_set_high(void)
++{
++	aov_awake_gpio_init();
++	mmio_setbits_32(AOV_AWAKE_GPIO_BASE + AOV_AWAKE_GPIO_SWPORTA_DR,
++			AOV_AWAKE_GPIO_BIT);
++	WARN("GH:%u\n", read_time_ms());
++}
++
++static void aov_awake_gpio_set_low(void)
++{
++	aov_awake_gpio_init();
++	mmio_clrbits_32(AOV_AWAKE_GPIO_BASE + AOV_AWAKE_GPIO_SWPORTA_DR,
++			AOV_AWAKE_GPIO_BIT);
++}
++
+ void platform_warmentry(void)
+ {
+ 	void (*warmboot_entry)() = get_warmboot_entry();
+@@ -413,6 +441,7 @@ void platform_warmentry(void)
+ 		__asm__ volatile("tlbi alle3\n");
+ #endif
+ 		WARN("ET:%u\n", read_time_ms());
++		aov_awake_gpio_set_low();
+ 		warmboot_entry();
+ 	}
+ }
+@@ -618,11 +647,18 @@ void enable_top_wdt(void)
+ 
+ void platform_setup(void)
+ {
++	int warm_resume;
++
+ 	/* config_rgmii_power(); */
+ 	time_records->fsbl_start = read_time_ms();
++	warm_resume = get_warmboot_entry() != 0;
++	if (warm_resume)
++		aov_awake_gpio_set_high();
+ 	/* WARN survives CONFIG_AOV_REDUCE_TIME: one line per resume keeps the
+ 	 * FSBL entry/exit timing visible without restoring the full trace. */
+ 	WARN("T: %u\n", time_records->fsbl_start);
++	if (warm_resume)
++		WARN("BR:%u\n", time_records->fsbl_start);
+ 
+ 	NOTICE("\n[BL2] FSBL %s:%s\n", version_string, build_message);
+ 
+-- 
+2.25.1
+

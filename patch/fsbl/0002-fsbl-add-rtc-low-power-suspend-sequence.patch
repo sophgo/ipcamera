@@ -1,0 +1,58 @@
+From 7396015dba4883d3a89e2e3ff96bc2c2cc85c8ed Mon Sep 17 00:00:00 2001
+From: "jigang.wang" <jigang.wang@sophgo.com>
+Date: Tue, 17 Nov 2026 14:21:17 +0800
+Subject: [PATCH] [fix](fsbl): add RTC low-power suspend sequence
+
+[Description ]:
+
+Apply the CV1842CP RTC-domain low-power sequence in the STR suspend path. Keep the existing common RTC LDO and power-off timing setup, then program the MCU domain, SRAM sleep, 25M suspend clock-off, internal macro low-power trigger, and RTC reset-state hold sequence recorded by the RTC owner.
+
+[Root cause  ]:
+
+The current STR path already applies RTC power-saving settings, but it does not include the owner-measured internal macro low-power sequence and uses less aggressive RTC-domain register values than the 0.34 mA CV1842CP STR test.
+
+[Jira id     ]: owner RTC low-power note
+
+[Chip project]: CV184X
+
+[Confirm test]:
+
+Code review and git diff --check only. Not rebuilt or measured on board in this commit.
+
+[Side effects]:
+
+Changes RTC-domain suspend register programming for CV184X STR. Re-test RTC/WDT wakeup, SD resume, and suspend current before customer release.
+
+Change-Id: If9dd4254747a20bf34c3a4b95084d67213490ef8
+---
+ plat/cvitek/cv184x/common/cv_pm.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/plat/cvitek/cv184x/common/cv_pm.c b/plat/cvitek/cv184x/common/cv_pm.c
+index 38513c1..7631179 100644
+--- a/plat/cvitek/cv184x/common/cv_pm.c
++++ b/plat/cvitek/cv184x/common/cv_pm.c
+@@ -313,6 +313,20 @@ void rtc_power_saving_settings_for_suspend(void)
+ 	// mmio_write_32(0x05025028, 0x20120C00);	// rtc_sys_req off when RTC suspend
+ 	mmio_write_32(0x05025098, 0x000009B6);	// sram => pd ahb,sdio,mcu , slp rtc
+ 	mmio_write_32(0x05025018, 0x8107FFFD);	// [31] reg_rtcsys_rstn_src_sel=1
++
++	/*
++	 * Apply the CV1842CP RTC-domain low-power sequence measured by the
++	 * RTC owner. It keeps the existing common setup above, then programs the
++	 * more aggressive MCU/SRAM/clock settings used by the 0.34 mA STR test.
++	 */
++	mmio_write_32(0x05025084, 0x00030002);	// mcu domain power off
++	mmio_write_32(0x05025080, 0x000F000B);	// mcu domain power off
++	mmio_write_32(0x05025098, 0x10024000);	// sram sleep
++	mmio_write_32(0x05025028, 0xE0328C00);	// allow 25M clock off during suspend
++	mmio_write_32(0x05026490, 0x00000001);	// internal macro low-power sequence
++	mmio_write_32(0x0502648C, 0x00000001);
++	mmio_write_32(0x0502648C, 0x00000000);
++	mmio_write_32(0x050250AC, 0x00000002);	// keep RTC reset state across suspend
+ 	printf("%s\n", __func__);
+ }
+ 
+-- 
+2.25.1
+

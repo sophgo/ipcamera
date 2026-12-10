@@ -1,0 +1,29 @@
+=== baseline 14256ba: LOG_LEVEL ===
+V ?= 0
+DEBUG := 0
+ifeq ($(AOV_REDUCE_TIME), y)
+LOG_LEVEL := 1
+else
+LOG_LEVEL := 3
+endif
+ENABLE_ASSERTIONS := 1
+
+=== HEAD 8fd5493: Makefile ===
+
+V ?= 0
+DEBUG := 0
+# AOV demo: keep the FSBL resume path quiet by default. The boot log is
+# dominated by the BL2 SRAM log replay and NOTICE/INFO traces, and the
+# console traffic lengthens every low-power wake. Set AOV_REDUCE_TIME=n on
+# the make command line to restore the verbose boot log for debugging.
+AOV_REDUCE_TIME ?= y
+ifeq ($(AOV_REDUCE_TIME), y)
+LOG_LEVEL := 1
+else
+LOG_LEVEL := 3
+endif
+ENABLE_ASSERTIONS := 1
+PRINTF_TIMESTAMP := 0
+
+=== dry-run 宏 ===
+46

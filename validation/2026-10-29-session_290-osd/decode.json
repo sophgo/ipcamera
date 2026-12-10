@@ -1,0 +1,47 @@
+[
+  {
+    "file": "000001_30fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "file": "000002_1fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "file": "000003_30fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "file": "000004_1fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "file": "000005_30fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "file": "000006_1fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "file": "000007_30fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "file": "000008_1fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "file": "000009_30fps.mp4",
+    "exit_code": 0,
+    "stderr": ""
+  }
+]

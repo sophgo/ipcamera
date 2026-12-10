@@ -1,0 +1,9 @@
+Only SDK source change: osdrv/interdrv/vpss/driver/vpss_rgn_ctrl.c
+Source SHA256: 1a6e0d07d6c1cc3cb120fae0b35fe7dcc50996cd6116ad43e2d2639d449d3717
+Patch checksum: PASS
+Patch matches current SDK diff: PASS
+Current SDK reverse apply check: PASS
+Updated documentation local links: 106 PASS
+Git diff --check: PASS (ipcamera, osdrv)
+Other SDK repositories: unchanged
+Application/install SHA256 unchanged: e22f62b98f2ac2e66fd627474b50fc941d4d46efec942ac288f6095599f1c948

@@ -1,0 +1,4 @@
+aov_demo
+src/*.o
+src/*.d
+install/

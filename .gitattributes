@@ -1,0 +1,2 @@
+# Preserve the bundled upstream header bytes, including its final blank line.
+prebuilt/ffmpeg/include/libavutil/hwcontext_qsv.h whitespace=-blank-at-eof

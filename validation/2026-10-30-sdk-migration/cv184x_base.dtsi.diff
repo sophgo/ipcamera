@@ -1,0 +1,20 @@
+diff --git a/data/jigang.wang/mars3_master_aov_0203/build/boards/default/dts/cv184x/cv184x_base.dtsi b/data/jigang.wang/cv184x_v6.3.2_branch_aov/build/boards/default/dts/cv184x/cv184x_base.dtsi
+index fd8011f..bfecf43 100644
+--- a/data/jigang.wang/mars3_master_aov_0203/build/boards/default/dts/cv184x/cv184x_base.dtsi
++++ b/data/jigang.wang/cv184x_v6.3.2_branch_aov/build/boards/default/dts/cv184x/cv184x_base.dtsi
+@@ -597,7 +597,6 @@
+ 		pll_index = <0x18>;
+ 		clocks = <&clk CV184X_CLK_SD0>, <&clk CV184X_CLK_AXI4_SD0>;
+ 		clock-names = "clk_sd", "clk_axi";
+-		mmc-always-power-on;
+ 	};
+ 
+ 	wifisd:wifi-sd@4320000 {
+@@ -824,7 +823,6 @@
+ 
+ 	base {
+ 		compatible = "cvitek,base";
+-		memory-region = <&rtos_reserved>;
+ 	};
+ 
+ 	sys {

@@ -1,0 +1,163 @@
+[AOV_OSD] label=NORMAL MODE
+[AOV_OSD] styled mode left, recording datetime right (1552,16); magenta detection boxes enabled
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 2 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] BUTTON event (STR wakeup)
+[AOV_STATE] >>> switching to HIGH FPS mode (button)
+[AOV_STATE] mode boundary: discarded 2 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] BUTTON event (while HIGH)
+[AOV_STATE] BUTTON retrigger: extending HIGH until release + valid no-target timeout
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=148333425
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=148335425
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148344425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148344425, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=148343425
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=148345425
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148354425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148354425, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=148353425
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=148355425
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148364425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148364425, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=148363425
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=148365425
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=4294967795, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=4294967795, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=4294966795
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=4294968795
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148334425, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=148333425
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=148335425
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148344425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148344425, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=148343425
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=148345425
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148354425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148354425, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=148353425
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=148355425
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148364425, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=148364425, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=148363425
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=148365425
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=4294967795, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, PTS clock=CLOCK_MONOTONIC_RAW cutoff=4294967795, waiting for fresh IDR
+[AOV_STATE] get_frame_thread started
+[AOV_STATE] VENC stream seq=200 packs=1 bytes=6 pts=4294966795
+[AOV_STATE] discarded pre-boundary VENC frame seq=200; requesting fresh IDR=1
+[AOV_STATE] VENC stream seq=201 packs=1 bytes=6 pts=1499
+[AOV_STATE] fresh recording IDR accepted: seq=201
+[AOV_STATE] get_frame_thread exited
+RAW cutoff, LOW/HIGH stale/fresh IDR, wall correction, STR and 32/64-bit wrap: PASS
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_STATE] mode boundary: discarded 3 queued transition streams
+[AOV_OSD] label=AOV MODE
+startup + 8 OSD boundaries + BUTTON/record/HIGH retrigger/timeout + restart failure: PASS

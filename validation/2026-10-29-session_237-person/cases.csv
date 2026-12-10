@@ -1,0 +1,13 @@
+case,file,frame_0based,frame_1based,clip_pts_seconds,session_boot_seconds,mode,open_reason,boot_ms,venc_pts
+seated_visible,000004_1fps.mp4,0,1,0.0,88.404,aov,no_target,976224,1458729981
+seated_late,000004_1fps.mp4,49,50,49.733,138.137,aov,no_target,1025957,1508463465
+raised_arm_low,000004_1fps.mp4,68,69,68.733,157.137,aov,no_target,1044957,1527463469
+person_event_pose,000005_30fps.mp4,0,1,0.0,157.43,normal,person,1045250,1527763304
+seated_before_camera_move,000006_1fps.mp4,93,94,93.566,260.137,aov,no_target,1147957,1630463464
+camera_move_low,000006_1fps.mp4,94,95,94.566,261.137,aov,no_target,1148957,1631463463
+person_event_camera_move,000007_30fps.mp4,0,1,0.0,261.397,normal,person,1149217,1631729974
+monitor_occlusion,000008_1fps.mp4,53,54,53.733,352.137,aov,no_target,1239957,1722463467
+monitor_occlusion_late,000008_1fps.mp4,122,123,122.732,421.136,aov,no_target,1308956,1791463466
+camera_move_low_second,000008_1fps.mp4,123,124,123.733,422.137,aov,no_target,1309957,1792463463
+person_event_camera_second,000009_30fps.mp4,0,1,0.0,422.397,normal,person,1310217,1792729968
+heavy_occlusion_button_control,000010_1fps.mp4,0,1,0.0,433.137,aov,no_target,1320957,1803463302

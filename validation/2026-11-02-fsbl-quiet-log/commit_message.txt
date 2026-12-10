@@ -1,0 +1,22 @@
+[fix](fsbl): quiet AOV resume logs
+
+[Description ]:
+Enable AOV_REDUCE_TIME by default so BL2 resume keeps only
+warning-level timing logs. Keep T/ET markers for wake timing, and allow
+AOV_REDUCE_TIME=n to restore verbose logs when debugging.
+
+[Root cause  ]:
+Verbose FSBL resume logs and console init add serial overhead during
+every low-power wake.
+
+[Jira id     ]: NA
+[Chip project]: CV184X
+[Confirm test]:
+Checked Makefile default and override behavior. BL2 dry-run confirmed
+LOG_LEVEL=1 and CONFIG_AOV_REDUCE_TIME in compile flags.
+
+[Side effects]:
+Default FSBL boot/resume logs are quieter. Rebuild with
+AOV_REDUCE_TIME=n for verbose bring-up logs.
+
+Change-Id: I452983c5b38e2be3001be205094e6a3094b43f25

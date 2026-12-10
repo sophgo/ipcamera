@@ -1,0 +1,161 @@
+{
+  "method": "analytical scenario using board kernel timestamp gaps",
+  "samples": [
+    {
+      "version": "current",
+      "from_cycle": 8943,
+      "to_cycle": 8944,
+      "begin_kernel_s": "4199.945753",
+      "end_kernel_s": "4200.095727",
+      "kernel_awake_interval_estimate_ms": 149.974,
+      "context": "ordinary TIMER"
+    },
+    {
+      "version": "current",
+      "from_cycle": 8946,
+      "to_cycle": 8947,
+      "begin_kernel_s": "4206.145685",
+      "end_kernel_s": "4206.313892",
+      "kernel_awake_interval_estimate_ms": 168.207,
+      "context": "first TIMER after mode transition"
+    },
+    {
+      "version": "current",
+      "from_cycle": 9149,
+      "to_cycle": 9150,
+      "begin_kernel_s": "4250.221063",
+      "end_kernel_s": "4250.371040",
+      "kernel_awake_interval_estimate_ms": 149.977,
+      "context": "first TIMER after mode transition"
+    },
+    {
+      "version": "current",
+      "from_cycle": 9150,
+      "to_cycle": 9151,
+      "begin_kernel_s": "4250.371040",
+      "end_kernel_s": "4250.521016",
+      "kernel_awake_interval_estimate_ms": 149.976,
+      "context": "ordinary TIMER"
+    },
+    {
+      "version": "older_1s",
+      "from_cycle": 2,
+      "to_cycle": 3,
+      "begin_kernel_s": "95.698165",
+      "end_kernel_s": "95.868136",
+      "kernel_awake_interval_estimate_ms": 169.971,
+      "context": "earlier implementation"
+    },
+    {
+      "version": "older_1s",
+      "from_cycle": 3,
+      "to_cycle": 4,
+      "begin_kernel_s": "95.868136",
+      "end_kernel_s": "96.018109",
+      "kernel_awake_interval_estimate_ms": 149.973,
+      "context": "earlier implementation"
+    },
+    {
+      "version": "older_1s",
+      "from_cycle": 4,
+      "to_cycle": 5,
+      "begin_kernel_s": "96.018109",
+      "end_kernel_s": "96.168093",
+      "kernel_awake_interval_estimate_ms": 149.984,
+      "context": "earlier implementation"
+    },
+    {
+      "version": "older_1s",
+      "from_cycle": 5,
+      "to_cycle": 6,
+      "begin_kernel_s": "96.168093",
+      "end_kernel_s": "96.318063",
+      "kernel_awake_interval_estimate_ms": 149.97,
+      "context": "earlier implementation"
+    },
+    {
+      "version": "older_1s",
+      "from_cycle": 6,
+      "to_cycle": 7,
+      "begin_kernel_s": "96.318063",
+      "end_kernel_s": "96.467814",
+      "kernel_awake_interval_estimate_ms": 149.751,
+      "context": "earlier implementation"
+    },
+    {
+      "version": "older_1s",
+      "from_cycle": 7,
+      "to_cycle": 8,
+      "begin_kernel_s": "96.467814",
+      "end_kernel_s": "96.618033",
+      "kernel_awake_interval_estimate_ms": 150.219,
+      "context": "earlier implementation"
+    },
+    {
+      "version": "older_1s",
+      "from_cycle": 8,
+      "to_cycle": 9,
+      "begin_kernel_s": "96.618033",
+      "end_kernel_s": "96.767995",
+      "kernel_awake_interval_estimate_ms": 149.962,
+      "context": "earlier implementation"
+    },
+    {
+      "version": "older_1s",
+      "from_cycle": 9,
+      "to_cycle": 10,
+      "begin_kernel_s": "96.767995",
+      "end_kernel_s": "96.917967",
+      "kernel_awake_interval_estimate_ms": 149.972,
+      "context": "earlier implementation"
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "ordinary observed estimate",
+      "assumed_active_ms": 149.975,
+      "nominal_period_ms": 1000,
+      "implied_sleep_ms": 850.025,
+      "implied_active_duty_percent": 14.998,
+      "reduction_needed_ms": 49.975
+    },
+    {
+      "label": "largest supplied current estimate",
+      "assumed_active_ms": 168.207,
+      "nominal_period_ms": 1000,
+      "implied_sleep_ms": 831.793,
+      "implied_active_duty_percent": 16.821,
+      "reduction_needed_ms": 68.207
+    },
+    {
+      "label": "100ms target, hypothetical",
+      "assumed_active_ms": 100,
+      "nominal_period_ms": 1000,
+      "implied_sleep_ms": 900,
+      "implied_active_duty_percent": 10.0,
+      "reduction_needed_ms": 0
+    }
+  ],
+  "first_low_empty_stream_poll_timeout_ms": 100,
+  "measured_console_drain_ms": [
+    14,
+    15,
+    16,
+    17,
+    20,
+    21
+  ],
+  "unmeasured": [
+    "per-stage AI and frame wait",
+    "SD resume and sync separately",
+    "firmware and electrical active edges",
+    "worst-case SD latency"
+  ],
+  "assumptions": [
+    "Nominal wake-to-wake period is 1000ms; actual period still needs measurement.",
+    "Changing 5s to 1s is assumed not to change normal per-cycle work.",
+    "Kernel gaps estimate Linux awake intervals; they are not physical high-pulse widths.",
+    "No per-stage hardware latency is invented; console drain can overlap other UART work.",
+    "These few selected samples cannot establish a latency percentile or worst-case bound."
+  ]
+}

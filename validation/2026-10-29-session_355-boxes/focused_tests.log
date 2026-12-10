@@ -1,0 +1,9 @@
+Artifacts: /tmp/aov-osd-argb-51hyjxwf
+osd_detection: ASan/UBSan PASS
+mode_boundary: ASan/UBSan PASS
+SDK color parser: old ARGB1555 alpha=0; fixed ARGB8888 alpha=255: PASS
+[AOV_OSD] label=NORMAL MODE
+[AOV_OSD] magenta detection boxes + recording datetime enabled
+[AOV_OSD] label=AOV MODE
+[AOV_OSD] label=NORMAL MODE
+OSD scale/clipping/cap, independent wall clock/no-AI/rollover/STR refresh, no stale boxes, canvas retry, init cleanup: PASS

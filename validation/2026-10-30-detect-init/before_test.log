@@ -1,0 +1,4 @@
+[AOV_DETECT][ERR] TDL_CreateHandle failed
+[AOV_DETECT][ERR] TDL_OpenModel failed: -5 (path: person.bmodel)
+[AOV_DETECT][ERR] TDL_SetModelThreshold failed: -7
+detect_result: tests/detect_result_test.c:64: check_init_failures: Assertion `aov_detect_init("person.bmodel", 0.6f) == -1' failed.

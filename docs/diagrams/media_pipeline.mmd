@@ -1,0 +1,19 @@
+flowchart TD
+    Sensor["CV2003 sensor"] --> VI["MIPI / VI / ISP"]
+    PQ["PQ: aov_v1.1.bin"] --> VI
+    VI --> VPSS["VPSS"]
+    VPSS --> Main["CHN0: 1920×1080"]
+    VPSS --> Sub["CHN1: 448×256 RGB planar"]
+    Sub --> AI["TDL: YOLOv8n person"]
+    Model["INT8 bmodel"] --> AI
+    AI --> Result["自有检测结果: 人数与坐标"]
+    Main --> OSD["RGN: 模式 / 日期时间 / 人形框"]
+    Result --> OSD
+    Clock["板端系统时钟"] --> OSD
+    OSD --> VENC["H.264 VENC / SBM"]
+    VENC --> Record["录像入口"]
+    Record --> High["HIGH: 取流复制 / FIFO / 录像消费"]
+    Record --> Low["LOW: 自有 RAM 批量缓存"]
+    High --> Mux["FFmpeg: fragmented MP4 封装"]
+    Low --> Mux
+    Mux --> SD["SD: MP4 与 index.jsonl"]

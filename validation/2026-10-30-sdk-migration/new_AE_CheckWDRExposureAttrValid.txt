@@ -1,0 +1,85 @@
+00000000 <AE_CheckWDRExposureAttrValid>:
+   0:	b580      	push	{r7, lr}
+   2:	b086      	sub	sp, #24
+   4:	af04      	add	r7, sp, #16
+   6:	6078      	str	r0, [r7, #4]
+   8:	4b25      	ldr	r3, [pc, #148]	; (a0 <AE_CheckWDRExposureAttrValid+0xa0>)
+   a:	447b      	add	r3, pc
+   c:	687a      	ldr	r2, [r7, #4]
+   e:	6911      	ldr	r1, [r2, #16]
+  10:	687a      	ldr	r2, [r7, #4]
+  12:	6952      	ldr	r2, [r2, #20]
+  14:	4291      	cmp	r1, r2
+  16:	d308      	bcc.n	2a <AE_CheckWDRExposureAttrValid+0x2a>
+  18:	687a      	ldr	r2, [r7, #4]
+  1a:	6952      	ldr	r2, [r2, #20]
+  1c:	2a7f      	cmp	r2, #127	; 0x7f
+  1e:	d904      	bls.n	2a <AE_CheckWDRExposureAttrValid+0x2a>
+  20:	687a      	ldr	r2, [r7, #4]
+  22:	6912      	ldr	r2, [r2, #16]
+  24:	f5b2 6f80 	cmp.w	r2, #1024	; 0x400
+  28:	d917      	bls.n	5a <AE_CheckWDRExposureAttrValid+0x5a>
+  2a:	4a1e      	ldr	r2, [pc, #120]	; (a4 <AE_CheckWDRExposureAttrValid+0xa4>)
+  2c:	589b      	ldr	r3, [r3, r2]
+  2e:	681b      	ldr	r3, [r3, #0]
+  30:	b2d8      	uxtb	r0, r3
+  32:	687b      	ldr	r3, [r7, #4]
+  34:	695b      	ldr	r3, [r3, #20]
+  36:	687a      	ldr	r2, [r7, #4]
+  38:	6912      	ldr	r2, [r2, #16]
+  3a:	9203      	str	r2, [sp, #12]
+  3c:	9302      	str	r3, [sp, #8]
+  3e:	4b1a      	ldr	r3, [pc, #104]	; (a8 <AE_CheckWDRExposureAttrValid+0xa8>)
+  40:	447b      	add	r3, pc
+  42:	9301      	str	r3, [sp, #4]
+  44:	231c      	movs	r3, #28
+  46:	9300      	str	r3, [sp, #0]
+  48:	4b18      	ldr	r3, [pc, #96]	; (ac <AE_CheckWDRExposureAttrValid+0xac>)
+  4a:	447b      	add	r3, pc
+  4c:	4a18      	ldr	r2, [pc, #96]	; (b0 <AE_CheckWDRExposureAttrValid+0xb0>)
+  4e:	447a      	add	r2, pc
+  50:	2101      	movs	r1, #1
+  52:	f7ff fffe 	bl	0 <clog_output>
+  56:	23ff      	movs	r3, #255	; 0xff
+  58:	e01e      	b.n	98 <AE_CheckWDRExposureAttrValid+0x98>
+  5a:	687a      	ldr	r2, [r7, #4]
+  5c:	6852      	ldr	r2, [r2, #4]
+  5e:	2a7f      	cmp	r2, #127	; 0x7f
+  60:	d904      	bls.n	6c <AE_CheckWDRExposureAttrValid+0x6c>
+  62:	687a      	ldr	r2, [r7, #4]
+  64:	6852      	ldr	r2, [r2, #4]
+  66:	f5b2 6f80 	cmp.w	r2, #1024	; 0x400
+  6a:	d914      	bls.n	96 <AE_CheckWDRExposureAttrValid+0x96>
+  6c:	4a0d      	ldr	r2, [pc, #52]	; (a4 <AE_CheckWDRExposureAttrValid+0xa4>)
+  6e:	589b      	ldr	r3, [r3, r2]
+  70:	681b      	ldr	r3, [r3, #0]
+  72:	b2d8      	uxtb	r0, r3
+  74:	687b      	ldr	r3, [r7, #4]
+  76:	685b      	ldr	r3, [r3, #4]
+  78:	9302      	str	r3, [sp, #8]
+  7a:	4b0e      	ldr	r3, [pc, #56]	; (b4 <AE_CheckWDRExposureAttrValid+0xb4>)
+  7c:	447b      	add	r3, pc
+  7e:	9301      	str	r3, [sp, #4]
+  80:	2324      	movs	r3, #36	; 0x24
+  82:	9300      	str	r3, [sp, #0]
+  84:	4b0c      	ldr	r3, [pc, #48]	; (b8 <AE_CheckWDRExposureAttrValid+0xb8>)
+  86:	447b      	add	r3, pc
+  88:	4a0c      	ldr	r2, [pc, #48]	; (bc <AE_CheckWDRExposureAttrValid+0xbc>)
+  8a:	447a      	add	r2, pc
+  8c:	2101      	movs	r1, #1
+  8e:	f7ff fffe 	bl	0 <clog_output>
+  92:	23ff      	movs	r3, #255	; 0xff
+  94:	e000      	b.n	98 <AE_CheckWDRExposureAttrValid+0x98>
+  96:	2301      	movs	r3, #1
+  98:	4618      	mov	r0, r3
+  9a:	3708      	adds	r7, #8
+  9c:	46bd      	mov	sp, r7
+  9e:	bd80      	pop	{r7, pc}
+  a0:	00000092 	.word	0x00000092
+  a4:	00000000 	.word	0x00000000
+  a8:	00000198 	.word	0x00000198
+  ac:	0000005e 	.word	0x0000005e
+  b0:	0000016a 	.word	0x0000016a
+  b4:	00000190 	.word	0x00000190
+  b8:	0000002e 	.word	0x0000002e
+  bc:	0000013a 	.word	0x0000013a

@@ -1,0 +1,219 @@
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x1f425
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          4609172 (bytes into file)
+  Flags:                             0x5000400, Version5 EABI, hard-float ABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         8
+  Size of section headers:           40 (bytes)
+  Number of section headers:         28
+  Section header string table index: 27
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  EXIDX          0x43aa3c 0x0044aa3c 0x0044aa3c 0x05b20 0x05b20 R   0x4
+  PHDR           0x000034 0x00010034 0x00010034 0x00100 0x00100 R   0x4
+  INTERP         0x000134 0x00010134 0x00010134 0x00018 0x00018 R   0x1
+      [Requesting program interpreter: /lib/ld-musl-armhf.so.1]
+  LOAD           0x000000 0x00010000 0x00010000 0x440560 0x440560 R E 0x10000
+  LOAD           0x44139c 0x0046139c 0x0046139c 0x23fac 0x1bd338 RW  0x10000
+  DYNAMIC        0x45befc 0x0047befc 0x0047befc 0x00100 0x00100 RW  0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+  GNU_RELRO      0x44139c 0x0046139c 0x0046139c 0x1ac64 0x1ac64 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .ARM.exidx 
+   01     
+   02     .interp 
+   03     .interp .hash .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rel.dyn .rel.plt .init .plt .text .fini .rodata .ARM.extab .ARM.exidx .eh_frame 
+   04     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss 
+   05     .dynamic 
+   06     
+   07     .init_array .fini_array .data.rel.ro .dynamic 
+
+Dynamic section at offset 0x45befc contains 27 entries:
+  Tag        Type                         Name/Value
+ 0x00000001 (NEEDED)                     Shared library: [libstdc++.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000c (INIT)                       0x17231
+ 0x0000000d (FINI)                       0x36f449
+ 0x00000019 (INIT_ARRAY)                 0x46139c
+ 0x0000001b (INIT_ARRAYSZ)               584 (bytes)
+ 0x0000001a (FINI_ARRAY)                 0x4615e4
+ 0x0000001c (FINI_ARRAYSZ)               4 (bytes)
+ 0x00000004 (HASH)                       0x1014c
+ 0x6ffffef5 (GNU_HASH)                   0x10c9c
+ 0x00000005 (STRTAB)                     0x135f4
+ 0x00000006 (SYMTAB)                     0x11944
+ 0x0000000a (STRSZ)                      10292 (bytes)
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000015 (DEBUG)                      0x0
+ 0x00000003 (PLTGOT)                     0x47c000
+ 0x00000002 (PLTRELSZ)                   3248 (bytes)
+ 0x00000014 (PLTREL)                     REL
+ 0x00000017 (JMPREL)                     0x16580
+ 0x00000011 (REL)                        0x16350
+ 0x00000012 (RELSZ)                      560 (bytes)
+ 0x00000013 (RELENT)                     8 (bytes)
+ 0x6ffffffe (VERNEED)                    0x161c0
+ 0x6fffffff (VERNEEDNUM)                 2
+ 0x6ffffff0 (VERSYM)                     0x15e28
+ 0x00000000 (NULL)                       0x0
+
+Version symbols section '.gnu.version' contains 459 entries:
+ Addr: 0x0000000000015e28  Offset: 0x005e28  Link: 4 (.dynsym)
+  000:   0 (*local*)       1 (*global*)      2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)
+  004:   3 (GLIBCXX_3.4.21)    1 (*global*)      b (CXXABI_1.3)    1 (*global*)   
+  008:   2 (GLIBCXX_3.4)   3 (GLIBCXX_3.4.21)    2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)
+  00c:   1 (*global*)      2 (GLIBCXX_3.4)   c (GLIBCXX_3.4.11)    2 (GLIBCXX_3.4)
+  010:   1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)      3 (GLIBCXX_3.4.21) 
+  014:   2 (GLIBCXX_3.4)   3 (GLIBCXX_3.4.21)    3 (GLIBCXX_3.4.21)    c (GLIBCXX_3.4.11) 
+  018:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)
+  01c:   1 (*global*)      2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)   c (GLIBCXX_3.4.11) 
+  020:   7 (GCC_3.5)       2 (GLIBCXX_3.4)   1 (*global*)      7 (GCC_3.5)    
+  024:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)
+  028:   2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)   3 (GLIBCXX_3.4.21)    2 (GLIBCXX_3.4)
+  02c:   1 (*global*)      3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)   
+  030:  14 (GLIBCXX_3.4.17)    1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  034:   b (CXXABI_1.3)    1 (*global*)      7 (GCC_3.5)       2 (GLIBCXX_3.4)
+  038:   1 (*global*)      d (GLIBCXX_3.4.9)   3 (GLIBCXX_3.4.21)   17 (GLIBCXX_3.4.20) 
+  03c:   d (GLIBCXX_3.4.9)   1 (*global*)      1 (*global*)      1 (*global*)   
+  040:   e (CXXABI_1.3.9)   1 (*global*)      1 (*global*)      3 (GLIBCXX_3.4.21) 
+  044:   5 (GLIBCXX_3.4.15)    2 (GLIBCXX_3.4)   1 (*global*)      2 (GLIBCXX_3.4)
+  048:  15 (CXXABI_1.3.8)   3 (GLIBCXX_3.4.21)    3 (GLIBCXX_3.4.21)    1 (*global*)   
+  04c:   b (CXXABI_1.3)    1 (*global*)      b (CXXABI_1.3)    1 (*global*)   
+  050:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  054:   3 (GLIBCXX_3.4.21)    2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)   
+  058:   1 (*global*)      3 (GLIBCXX_3.4.21)    f (GLIBCXX_3.4.26)    1 (*global*)   
+  05c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  060:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      1 (*global*)   
+  064:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      b (CXXABI_1.3) 
+  068:   2 (GLIBCXX_3.4)   4 (GLIBCXX_3.4.19)    2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)
+  06c:   3 (GLIBCXX_3.4.21)    2 (GLIBCXX_3.4)   7 (GCC_3.5)       1 (*global*)   
+  070:   1 (*global*)      1 (*global*)      6 (CXXABI_1.3.13)   1 (*global*)   
+  074:   1 (*global*)      7 (GCC_3.5)       5 (GLIBCXX_3.4.15)    1 (*global*)   
+  078:   1 (*global*)      1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)
+  07c:   1 (*global*)      1 (*global*)      3 (GLIBCXX_3.4.21)    3 (GLIBCXX_3.4.21) 
+  080:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  084:   3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)      d (GLIBCXX_3.4.9)
+  088:   1 (*global*)      2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)   3 (GLIBCXX_3.4.21) 
+  08c:   1 (*global*)      1 (*global*)      1 (*global*)      b (CXXABI_1.3) 
+  090:   b (CXXABI_1.3)    1 (*global*)      3 (GLIBCXX_3.4.21)    3 (GLIBCXX_3.4.21) 
+  094:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  098:   1 (*global*)     18 (GCC_4.0.0)     1 (*global*)      1 (*global*)   
+  09c:   3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)      1 (*global*)   
+  0a0:   1 (*global*)      3 (GLIBCXX_3.4.21)    2 (GLIBCXX_3.4)   1 (*global*)   
+  0a4:   3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)      1 (*global*)   
+  0a8:   7 (GCC_3.5)       1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)
+  0ac:   1 (*global*)      b (CXXABI_1.3)    1 (*global*)      1 (*global*)   
+  0b0:   7 (GCC_3.5)       1 (*global*)      1 (*global*)      7 (GCC_3.5)    
+  0b4:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      5 (GLIBCXX_3.4.15) 
+  0b8:   2 (GLIBCXX_3.4)   3 (GLIBCXX_3.4.21)    1 (*global*)     12 (GLIBCXX_3.4.18) 
+  0bc:   1 (*global*)      7 (GCC_3.5)       2 (GLIBCXX_3.4)  13 (CXXABI_1.3.3)
+  0c0:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  0c4:   1 (*global*)      3 (GLIBCXX_3.4.21)    1 (*global*)      3 (GLIBCXX_3.4.21) 
+  0c8:   3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)      3 (GLIBCXX_3.4.21) 
+  0cc:   2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)   1 (*global*)   
+  0d0:   3 (GLIBCXX_3.4.21)    1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  0d4:   7 (GCC_3.5)       3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)   
+  0d8:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)
+  0dc:   1 (*global*)      1 (*global*)      3 (GLIBCXX_3.4.21)    1 (*global*)   
+  0e0:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)
+  0e4:   1 (*global*)      3 (GLIBCXX_3.4.21)    b (CXXABI_1.3)    1 (*global*)   
+  0e8:   b (CXXABI_1.3)    1 (*global*)      1 (*global*)      1 (*global*)   
+  0ec:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  0f0:   2 (GLIBCXX_3.4)   1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  0f4:  13 (CXXABI_1.3.3)   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)   
+  0f8:   b (CXXABI_1.3)    1 (*global*)      3 (GLIBCXX_3.4.21)    6 (CXXABI_1.3.13)
+  0fc:   1 (*global*)      7 (GCC_3.5)       1 (*global*)      1 (*global*)   
+  100:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      1 (*global*)   
+  104:   1 (*global*)      1 (*global*)      3 (GLIBCXX_3.4.21)    1 (*global*)   
+  108:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  10c:   1 (*global*)      1 (*global*)      d (GLIBCXX_3.4.9)   1 (*global*)   
+  110:   1 (*global*)      2 (GLIBCXX_3.4)   2 (GLIBCXX_3.4)   b (CXXABI_1.3) 
+  114:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  118:   3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)      1 (*global*)   
+  11c:   2 (GLIBCXX_3.4)   1 (*global*)      9 (CXXABI_ARM_1.3.3)      2 (GLIBCXX_3.4)
+  120:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  124:   1 (*global*)      1 (*global*)      c (GLIBCXX_3.4.11)    1 (*global*)   
+  128:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  12c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  130:   1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)   
+  134:   1 (*global*)      b (CXXABI_1.3)    1 (*global*)      3 (GLIBCXX_3.4.21) 
+  138:   1 (*global*)      1 (*global*)      1 (*global*)      c (GLIBCXX_3.4.11) 
+  13c:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      3 (GLIBCXX_3.4.21) 
+  140:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  144:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  148:   a (GLIBCXX_3.4.14)    c (GLIBCXX_3.4.11)    3 (GLIBCXX_3.4.21)    7 (GCC_3.5)    
+  14c:   3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)      1 (*global*)   
+  150:   1 (*global*)      1 (*global*)      1 (*global*)     10 (CXXABI_1.3.5)
+  154:   1 (*global*)      3 (GLIBCXX_3.4.21)   12 (GLIBCXX_3.4.18)    1 (*global*)   
+  158:   1 (*global*)      1 (*global*)      d (GLIBCXX_3.4.9)   1 (*global*)   
+  15c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  160:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  164:  11 (GLIBCXX_3.4.29)    1 (*global*)      3 (GLIBCXX_3.4.21)    2 (GLIBCXX_3.4)
+  168:   b (CXXABI_1.3)    1 (*global*)      1 (*global*)      7 (GCC_3.5)    
+  16c:   3 (GLIBCXX_3.4.21)    1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  170:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  174:   1 (*global*)      1 (*global*)      8 (GLIBCXX_3.4.22)    1 (*global*)   
+  178:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  17c:   1 (*global*)     12 (GLIBCXX_3.4.18)    1 (*global*)      1 (*global*)   
+  180:   1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)   
+  184:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  188:   3 (GLIBCXX_3.4.21)    1 (*global*)      1 (*global*)      1 (*global*)   
+  18c:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      1 (*global*)   
+  190:   1 (*global*)      8 (GLIBCXX_3.4.22)    1 (*global*)      2 (GLIBCXX_3.4)
+  194:   1 (*global*)      1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)
+  198:   1 (*global*)      1 (*global*)      8 (GLIBCXX_3.4.22)    7 (GCC_3.5)    
+  19c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1a0:   2 (GLIBCXX_3.4)   1 (*global*)      2 (GLIBCXX_3.4)   b (CXXABI_1.3) 
+  1a4:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      3 (GLIBCXX_3.4.21) 
+  1a8:   1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)   
+  1ac:  16 (GCC_3.4)       1 (*global*)      1 (*global*)      2 (GLIBCXX_3.4)
+  1b0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1b4:   2 (GLIBCXX_3.4)   b (CXXABI_1.3)    1 (*global*)      1 (*global*)   
+  1b8:   2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)      1 (*global*)   
+  1bc:   3 (GLIBCXX_3.4.21)    3 (GLIBCXX_3.4.21)    1 (*global*)      2 (GLIBCXX_3.4)
+  1c0:   1 (*global*)      1 (*global*)      e (CXXABI_1.3.9)   2 (GLIBCXX_3.4)
+  1c4:   1 (*global*)      2 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)   
+  1c8:   1 (*global*)      1 (*global*)      b (CXXABI_1.3) 
+
+Version needs section '.gnu.version_r' contains 2 entries:
+ Addr: 0x00000000000161c0  Offset: 0x0061c0  Link: 5 (.dynstr)
+  000000: Version: 1  File: libgcc_s.so.1  Cnt: 3
+  0x0010:   Name: GCC_4.0.0  Flags: none  Version: 24
+  0x0020:   Name: GCC_3.4  Flags: none  Version: 22
+  0x0030:   Name: GCC_3.5  Flags: none  Version: 7
+  0x0040: Version: 1  File: libstdc++.so.6  Cnt: 20
+  0x0050:   Name: GLIBCXX_3.4.20  Flags: none  Version: 23
+  0x0060:   Name: CXXABI_1.3.8  Flags: none  Version: 21
+  0x0070:   Name: GLIBCXX_3.4.17  Flags: none  Version: 20
+  0x0080:   Name: CXXABI_1.3.3  Flags: none  Version: 19
+  0x0090:   Name: GLIBCXX_3.4.18  Flags: none  Version: 18
+  0x00a0:   Name: GLIBCXX_3.4.29  Flags: none  Version: 17
+  0x00b0:   Name: CXXABI_1.3.5  Flags: none  Version: 16
+  0x00c0:   Name: GLIBCXX_3.4.26  Flags: none  Version: 15
+  0x00d0:   Name: CXXABI_1.3.9  Flags: none  Version: 14
+  0x00e0:   Name: GLIBCXX_3.4.9  Flags: none  Version: 13
+  0x00f0:   Name: GLIBCXX_3.4.11  Flags: none  Version: 12
+  0x0100:   Name: CXXABI_1.3  Flags: none  Version: 11
+  0x0110:   Name: GLIBCXX_3.4.14  Flags: none  Version: 10
+  0x0120:   Name: CXXABI_ARM_1.3.3  Flags: none  Version: 9
+  0x0130:   Name: GLIBCXX_3.4.22  Flags: none  Version: 8
+  0x0140:   Name: CXXABI_1.3.13  Flags: none  Version: 6
+  0x0150:   Name: GLIBCXX_3.4.15  Flags: none  Version: 5
+  0x0160:   Name: GLIBCXX_3.4.19  Flags: none  Version: 4
+  0x0170:   Name: GLIBCXX_3.4.21  Flags: none  Version: 3
+  0x0180:   Name: GLIBCXX_3.4  Flags: none  Version: 2

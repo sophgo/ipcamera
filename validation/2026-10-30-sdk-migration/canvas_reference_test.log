@@ -1,0 +1,5 @@
+stopped group + stale GOP register: in_use=1 PASS
+stopped group + retained channel configuration: in_use=1 PASS
+stopped group + queued snapshot: in_use=1 PASS
+stopped group + no address references: in_use=0 PASS
+running group + hardware reference: in_use=1 PASS

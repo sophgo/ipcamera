@@ -1,0 +1,20 @@
+[
+  {
+    "file": "000002_aov.mp4",
+    "checked_frames": 53,
+    "max_label_pixel_mismatch": 0.0,
+    "wrong_labels": []
+  },
+  {
+    "file": "000004_aov.mp4",
+    "checked_frames": 50,
+    "max_label_pixel_mismatch": 0.0,
+    "wrong_labels": []
+  },
+  {
+    "file": "000006_aov.mp4",
+    "checked_frames": 18,
+    "max_label_pixel_mismatch": 0.0,
+    "wrong_labels": []
+  }
+]

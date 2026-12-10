@@ -1,0 +1,4 @@
+resources: 2 files, exit=0
+prebuilt: 125 files, exit=0
+patch/linux_5.10: 1 files, exit=0
+All scripts/*.sh: sh -n PASS

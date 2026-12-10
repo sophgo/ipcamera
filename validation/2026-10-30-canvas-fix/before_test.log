@@ -1,0 +1,11 @@
+Sources:
+/data/jigang.wang/cv184x_v6.3.2_branch_aov/osdrv/interdrv/vpss/driver/vpss_rgn_ctrl.c SHA256=1bbee3a6b9d31ac3a5e6f60cb7e209a1c3a59cfbc16b89925ac99f2b9dcc98df
+/data/jigang.wang/cv184x_v6.3.2_branch_aov/osdrv/interdrv/rgn/driver/rgn.c SHA256=7b7053c4b64ee722338d2ae36d7dab87414cd899f39ce5cd421f4a5a11a17ddd
+Build: gcc -D_GNU_SOURCE -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -pthread -I/tmp/aov-sdk-canvas-h65adv3l /data/jigang.wang/cv184x_v6.3.2_branch_aov/ipcamera/tests/sdk_canvas_test.c -o /tmp/aov-sdk-canvas-h65adv3l/canvas_test
+
+
+Build exit: 0
+
+canvas_test: /data/jigang.wang/cv184x_v6.3.2_branch_aov/ipcamera/tests/sdk_canvas_test.c:144: query: Assertion `in_use == expected' failed.
+
+Test exit: -6

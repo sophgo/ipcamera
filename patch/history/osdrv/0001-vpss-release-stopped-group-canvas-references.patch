@@ -1,0 +1,77 @@
+From 742aaa485c51230d4be31294278edd671dc2cccc Mon Sep 17 00:00:00 2001
+From: "jigang.wang" <jigang.wang@sophgo.com>
+Date: Fri, 30 Oct 2026 18:00:00 +0800
+Subject: [PATCH] [fix](vpss): ignore stopped-group canvas leftovers
+
+[Description ]:
+Ignore stale GOP register and channel canvas addresses after a VPSS group
+has stopped. Keep the group lock and queued-job reference checks, so
+running jobs still return BUSY.
+
+[Root cause  ]:
+The SDK treated stopped-group RGN configuration leftovers as active
+canvas users. LOW/HIGH AOV mode switches could then time out while
+clearing boxes after StopGrp.
+
+[Jira id     ]: NA
+[Chip project]: CV184X
+[Confirm test]:
+Host mock reproduced the BUSY case before the fix. ASan/UBSan test,
+ARM syntax check, checkpatch, patch apply and reverse checks all passed.
+
+[Side effects]:
+Only stopped-group leftover canvas reference handling changes. Active
+hardware/configuration references and queued jobs still return BUSY.
+
+Change-Id: I6d47a55bdf31f0eeb528a2feb85558ee72ce6c26
+---
+ interdrv/vpss/driver/vpss_rgn_ctrl.c | 32 ++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/interdrv/vpss/driver/vpss_rgn_ctrl.c b/interdrv/vpss/driver/vpss_rgn_ctrl.c
+index 649ec1fe..1c12069d 100644
+--- a/interdrv/vpss/driver/vpss_rgn_ctrl.c
++++ b/interdrv/vpss/driver/vpss_rgn_ctrl.c
+@@ -345,18 +345,28 @@ s32 vpss_is_rgn_addr_in_use(vpss_grp grp_id, vpss_chn chn_id, u32 layer,
+ 		return -1;
+ 	}
+ 
+-	// check hardware register (current active job)
+-	vpss_get_gop_addr(dev_idx, layer, ow_inst, &hw_addr);
+-	if (hw_addr == addr) {
+-		*in_use = 1;
+-		osal_mutex_unlock(&grp_ctx->lock);
+-		return 0;
+-	}
++	/*
++	 * StopGrp holds this lock until jobs are drained. A stopped group
++	 * retains its GOP registers and channel configuration for restart;
++	 * those saved addresses do not hold a canvas for hardware use. Keep
++	 * checking queued job references below, including for stopped groups.
++	 */
++	if (grp_ctx->is_started) {
++		const struct rgn_cfg *cfg = &chn_ctx->rgn_cfg[layer];
++
++		// check hardware register (current active job)
++		vpss_get_gop_addr(dev_idx, layer, ow_inst, &hw_addr);
++		if (hw_addr == addr) {
++			*in_use = 1;
++			osal_mutex_unlock(&grp_ctx->lock);
++			return 0;
++		}
+ 
+-	if (chn_ctx->rgn_cfg[layer].param[chn_ctx->rgn_cfg[layer].odec.attached_ow].phy_addr == addr) {
+-		*in_use = 1;
+-		osal_mutex_unlock(&grp_ctx->lock);
+-		return 0;
++		if (cfg->param[cfg->odec.attached_ow].phy_addr == addr) {
++			*in_use = 1;
++			osal_mutex_unlock(&grp_ctx->lock);
++			return 0;
++		}
+ 	}
+ 
+ 	// check all jobs in job_online_queue
+-- 
+2.25.1
+

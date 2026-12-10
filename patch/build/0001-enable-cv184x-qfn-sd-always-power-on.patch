@@ -1,0 +1,49 @@
+From cf7b0cbac73976439e9dd8d74cfc944907d6d766 Mon Sep 17 00:00:00 2001
+From: "jigang.wang" <jigang.wang@sophgo.com>
+Date: Tue, 3 Nov 2026 11:05:09 +0800
+Subject: [PATCH] [fix](dts): enable SD always-power-on for CV184X QFN boards
+
+[Description ]:
+Add mmc-always-power-on to the CV184X QFN SD node. This lets the Linux
+MMC core enable the always-power-on capability for AOV boards.
+
+[Root cause  ]:
+The kernel supports mmc-always-power-on, but the current CV184X QFN
+board DTS did not set the property.
+
+[Jira id     ]: NA
+[Chip project]: CV184X
+[Confirm test]:
+git diff --check passed. Source inspection confirmed host.c parses
+mmc-always-power-on and sdhci-cv184x uses MMC_CAP2_ALWAYS_POWER_ON.
+
+[Side effects]:
+Applies to CV184X QFN board DTS users. Board power behavior still
+depends on the actual SD power circuit.
+
+Change-Id: I2e97d7f6d14e5137283d6a4b36434d09e2923f4a
+---
+ boards/default/dts/cv184x/cv184x_asic_qfn.dtsi | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/boards/default/dts/cv184x/cv184x_asic_qfn.dtsi b/boards/default/dts/cv184x/cv184x_asic_qfn.dtsi
+index d8977edb..a095fa32 100644
+--- a/boards/default/dts/cv184x/cv184x_asic_qfn.dtsi
++++ b/boards/default/dts/cv184x/cv184x_asic_qfn.dtsi
+@@ -1,5 +1,6 @@
+ &sd {
+ 	no-1-8-v;
++	mmc-always-power-on;
+ };
+ 
+ &mipi_rx{
+@@ -107,4 +108,4 @@
+ 	scl-gpios = <&portb 1 GPIO_ACTIVE_HIGH>;
+ 	sda-gpios = <&portb 2 GPIO_ACTIVE_HIGH>;
+ };
+-*/
+\ No newline at end of file
++*/
+-- 
+2.25.1
+

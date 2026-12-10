@@ -1,0 +1,6 @@
+Kernel HEAD: cd5b7003c5dab3d85a766ccac55842c5624db02b
+Disposable baseline: /tmp/aov-sd-patch-check-k__y8rxu
+SD patch apply --check / apply / reverse --check: PASS
+All 3 patched files match current SDK
+Current build/.config: CONFIG_SUSPEND=y, cv1842cp_wevb_0015a_spinor
+No SDK source or output changed by this verification

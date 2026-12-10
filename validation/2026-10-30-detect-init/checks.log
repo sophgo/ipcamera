@@ -1,0 +1,7 @@
+Full ARM build: 11 sources; no compiler/linker warnings
+ELF: ARM32 EABI5 hard-float / musl
+NEEDED: ['libstdc++.so.6', 'libgcc_s.so.1', 'libc.so']
+Build/install bytes identical: e22f62b98f2ac2e66fd627474b50fc941d4d46efec942ac288f6095599f1c948
+Eight install hashes: PASS (see install_checks.log)
+Updated Markdown: 6 files / 102 local links PASS
+Git diff --check: PASS

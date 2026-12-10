@@ -1,0 +1,13 @@
+git apply --check /data/jigang.wang/cv184x_v6.3.2_branch_aov/ipcamera/patch/osdrv/0001-vpss-release-stopped-group-canvas-references.patch
+
+
+exit=0
+git apply /data/jigang.wang/cv184x_v6.3.2_branch_aov/ipcamera/patch/osdrv/0001-vpss-release-stopped-group-canvas-references.patch
+
+
+exit=0
+git apply --reverse --check /data/jigang.wang/cv184x_v6.3.2_branch_aov/ipcamera/patch/osdrv/0001-vpss-release-stopped-group-canvas-references.patch
+
+
+exit=0
+Applied result matches current SDK source: PASS

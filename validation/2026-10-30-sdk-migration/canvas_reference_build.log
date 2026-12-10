@@ -1,0 +1,1 @@
+gcc -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined /tmp/aov-sdk-compare-ihtm77em/canvas_reference_test.c -o /tmp/aov-sdk-compare-ihtm77em/canvas_reference_test

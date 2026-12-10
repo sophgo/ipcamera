@@ -1,0 +1,1227 @@
+gcc -D_GNU_SOURCE -Wall -Wextra -Werror -O1 -g -ffunction-sections -fdata-sections -fsanitize=address,undefined -Iinclude -I../cvi_mpi/include tests/detect_result_test.c -I../tdl_sdk/include/c_apis -I../tdl_sdk/include -Wl,--gc-sections -lpthread -lm -o /tmp/aov-detect-init-r5of6q8g/detect_result
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+detector create/model/threshold failures, cleanup and reinitialization: PASS
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_DETECT] detect deinit done
+main rejects threshold failure before recording/workers and cleans media/platform: PASS
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect deinit done
+detector owned boxes/scores, count cap, coordinates, empty/error metadata cleanup: PASS
+[AOV_DETECT][ERR] TDL_CreateHandle failed
+[AOV_DETECT][ERR] TDL_OpenModel failed: -5 (path: person.bmodel)
+[AOV_DETECT][ERR] TDL_SetModelThreshold failed: -7
+[AOV_DETECT][ERR] TDL_SetModelThreshold failed: -7
+[AOV_MAIN][ERR] detect init failed
+[AOV_DETECT][ERR] TDL_Detection failed: -7
+
+detect_result exit=0
+gcc -D_GNU_SOURCE -Wall -Wextra -Werror -O1 -g -ffunction-sections -fdata-sections -fsanitize=address,undefined -Iinclude -I../cvi_mpi/include tests/pipeline_cleanup_test.c -I../cvi_mpi/include/isp -Wno-unused-parameter -Wl,--gc-sections -lpthread -lm -o /tmp/aov-detect-init-r5of6q8g/pipeline_cleanup
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] VB init done (main: 1920x1080, sub: 448x256)
+[AOV_PIPELINE] VI dev/pipe init done
+[AOV_PIPELINE] ISP init done
+[AOV_PIPELINE] ISP PQ loaded: /mnt/sd/aov_v1.1.bin (135333 bytes, ISP0)
+[AOV_PIPELINE] ISP start done
+[AOV_PIPELINE] VI chn init done
+[AOV_PIPELINE] AOV mode set to 1
+[AOV_PIPELINE] VPSS init done (CHN0: 1920x1080, CHN1: 448x256); capture deferred
+[AOV_PIPELINE] bind VPSS→VENC done
+[AOV_PIPELINE] VENC RC applied: first_qp=35 I/P_qp=20..51 Iprop=1..10 target=2048kbps
+[AOV_PIPELINE] VENC init done (H.264 CBR 2048kbps, 30fps); capture waits for services
+[AOV_PIPELINE] pipeline init completed
+[AOV_PIPELINE] VENC capture started after services ready
+[AOV_PIPELINE] ISP thread running...
+[AOV_PIPELINE] pipeline deinit done
+[AOV_PIPELINE] pipeline deinit done
+Pipeline: 40 injected SDK failures + missing input; main cleanup, restart, active ISP join and repeated teardown PASS
+[AOV_PIPELINE][ERR] CVI_SYS_Init failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VB_SetConfig failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VB_Init failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_SYS_SetVIVPSSMode failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VI_SetDevBindAttr failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VI_SetDevAttr failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VI_EnableDev failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VI_CreatePipe failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VI_StartPipe failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_AE_Register failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_AWB_Register failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_ISP_SetBindAttr failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_ISP_MemInit failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_ISP_SetPubAttr failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_ISP_GetStatisticsConfig failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_ISP_SetStatisticsConfig failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_ISP_Init failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] load ISP PQ /mnt/sd/aov_v1.1.bin failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_MAIN][ERR] detect init failed
+[AOV_PIPELINE][ERR] CVI_BIN_SetBinName /mnt/sd/aov_v1.1.bin failed: 0xffffffff
+[AOV_MAIN][ERR] detect init failed
+[AOV_PIPELINE][ERR] CVI_ISP_GetPubAttr failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_ISP_SetPubAttr(framerate) failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_SNS_SetSnsInit failed
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VI_SetChnAttr failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VI_EnableChn failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VPSS_SetMode failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VPSS_CreateGrp failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VPSS_SetChnAttr CHN0 failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VPSS_SetChnBufWrapAttr CHN0 failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VPSS_EnableChn CHN0 failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VPSS_SetChnAttr CHN1 failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VPSS_EnableChn CHN1 failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] OSD init failed
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] bind VPSS→VENC failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VENC_CreateChn failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VENC_GetRcParam failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VENC_SetRcParam failed: 0xffffffff
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] CVI_VENC_GetFd failed
+[AOV_MAIN][ERR] pipeline init failed
+[AOV_PIPELINE][ERR] open ISP PQ /mnt/sd/aov_v1.1.bin failed: Success
+[AOV_MAIN][ERR] pipeline init failed
+
+pipeline_cleanup exit=0
+gcc -D_GNU_SOURCE -Wall -Wextra -Werror -O1 -g -ffunction-sections -fdata-sections -fsanitize=address,undefined -Iinclude -I../cvi_mpi/include tests/mode_boundary_test.c -Wl,--gc-sections -lpthread -lm -o /tmp/aov-detect-init-r5of6q8g/mode_boundary
+[AOV_OSD] label=NORMAL MODE
+[AOV_OSD] styled mode left, recording datetime right (1552,16); magenta detection boxes enabled
+[AOV_STATE] mode boundary: discarded 0 queued transition streams
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 10 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] mode boundary: discarded 2 queued transition streams
+[AOV_OSD] label=AOV MODE
+[AOV_STATE] mode boundary ready: label=AOV MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] BUTTON event (STR wakeup)
+[AOV_STATE] >>> switching to HIGH FPS mode (button)
+[AOV_STATE] mode boundary: discarded 2 queued transition streams
+[AOV_OSD] label=NORMAL MODE
+[AOV_STATE] mode boundary ready: label=NORMAL MODE, VPSS jobs rebuilt, waiting for fresh IDR
+[AOV_STATE] BUTTON event (while HIGH)
+[AOV_STATE] BUTTON retrigger: extending HIGH until release + valid no-target timeout
+[AOV_STATE] mode boundary: discarded 3 queued transition streams
+[AOV_OSD] label=AOV MODE
+startup + 8 OSD boundaries + BUTTON/record/HIGH retrigger/timeout + restart failure: PASS
+
+mode_boundary exit=0
+
+Final detector regression including rejection after failed initialization
+gcc -D_GNU_SOURCE -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -ffunction-sections -fdata-sections -Iinclude -I../cvi_mpi/include -I../tdl_sdk/include/c_apis -I../tdl_sdk/include tests/detect_result_test.c -Wl,--gc-sections -lpthread -lm -o /tmp/aov-detect-init-r5of6q8g/detect_result
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect deinit done
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect already initialized
+[AOV_DETECT] detect deinit done
+detector create/model/threshold failures, cleanup and reinitialization: PASS
+[AOV_MAIN] === AOV Demo Application ===
+[AOV_MAIN] Platform: CV184X | Board: cv1842cp_wevb_0015a_spinor
+[AOV_MAIN] config loaded: main=1920x1080, sub=448x256, fps=30, wakeup=1000ms
+[AOV_DETECT] detect deinit done
+main rejects threshold failure before recording/workers and cleans media/platform: PASS
+[AOV_DETECT] detect init done (model: person.bmodel, threshold: 0.60)
+[AOV_DETECT] detect deinit done
+detector owned boxes/scores, count cap, coordinates, empty/error metadata cleanup: PASS
+[AOV_DETECT][ERR] TDL_CreateHandle failed
+[AOV_DETECT][ERR] detect not initialized
+[AOV_DETECT][ERR] TDL_OpenModel failed: -5 (path: person.bmodel)
+[AOV_DETECT][ERR] detect not initialized
+[AOV_DETECT][ERR] TDL_SetModelThreshold failed: -7
+[AOV_DETECT][ERR] detect not initialized
+[AOV_DETECT][ERR] TDL_SetModelThreshold failed: -7
+[AOV_MAIN][ERR] detect init failed
+[AOV_DETECT][ERR] TDL_Detection failed: -7
+
+detect_result exit=0

@@ -1,0 +1,64 @@
+[
+  {
+    "file": "000001_30fps.mp4",
+    "frames": 303,
+    "duration": 10.099,
+    "sampled": 10,
+    "max_magenta_pixels": 0,
+    "line_frames": []
+  },
+  {
+    "file": "000002_1fps.mp4",
+    "frames": 15,
+    "duration": 14.75,
+    "sampled": 15,
+    "max_magenta_pixels": 941,
+    "line_frames": [
+      {
+        "t_sec": 13,
+        "pixels": 941,
+        "max_run": 31
+      }
+    ]
+  },
+  {
+    "file": "000003_30fps.mp4",
+    "frames": 717,
+    "duration": 23.899,
+    "sampled": 24,
+    "max_magenta_pixels": 0,
+    "line_frames": []
+  },
+  {
+    "file": "000004_1fps.mp4",
+    "frames": 16,
+    "duration": 16.0,
+    "sampled": 16,
+    "max_magenta_pixels": 0,
+    "line_frames": []
+  },
+  {
+    "file": "000005_30fps.mp4",
+    "frames": 627,
+    "duration": 20.899,
+    "sampled": 21,
+    "max_magenta_pixels": 0,
+    "line_frames": []
+  },
+  {
+    "file": "000006_1fps.mp4",
+    "frames": 13,
+    "duration": 13.547,
+    "sampled": 14,
+    "max_magenta_pixels": 105,
+    "line_frames": []
+  },
+  {
+    "file": "000007_30fps.mp4",
+    "frames": 303,
+    "duration": 10.099,
+    "sampled": 10,
+    "max_magenta_pixels": 0,
+    "line_frames": []
+  }
+]

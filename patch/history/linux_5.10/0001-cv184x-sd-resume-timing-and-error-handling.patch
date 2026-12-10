@@ -1,0 +1,162 @@
+From d8ea35a63e80934e4c0c940347434f689fecaf90 Mon Sep 17 00:00:00 2001
+From: "jigang.wang" <jigang.wang@sophgo.com>
+Date: Mon, 27 Oct 2026 17:32:55 +0800
+Subject: [PATCH] [fix](linux): 修正 CV184X SD STR 恢复时序与错误处理
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+[Description ]:
+CV184X SD 在 STR 前确认 runtime resume 和卡状态，恢复时走正常 power/CMD0/ACMD41 初始化。
+向 suspended SD 卡发起请求时直接失败，并修正 SD0 时钟 enable 诊断位，便于定位恢复异常。
+该补丁归档为旧 SDK 基线上的必需改动，迁移到新 SDK 时需按当前 MMC/SD 接口重新核对。
+
+[Root cause  ]: CV184X SD 快速恢复路径省略上电和卡初始化等待，恢复失败无法完整传递到块层，异常后应用仍可能继续进入 STR。
+[Jira id     ]: NA
+[Chip project]: CV184X
+[Confirm test]: checkpatch 0 errors/0 warnings；归档应用/反向检查通过；用户编译后超过 1000 轮 TIMER AOV 及手动 STR 后读卡通过。
+[Side effects]: 恢复路径会增加醒着阶段等待；当前 v6.3.2 SDK 上下文已变化，需人工适配后再应用。
+
+---
+ drivers/mmc/core/block.c               |    4 ++
+ drivers/mmc/core/sd.c                  |   57 +++++++++++++++++++++++++++++---
+ drivers/mmc/host/cvitek/sdhci-cv184x.c |    3 +-
+ 3 files changed, 58 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
+index bc719b5c20665deeb5df2aba7b612ea980b8111e..5559f27b00c7d9e025d81fdd25aada37c5d636d0 100644
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -2189,6 +2189,10 @@ enum mmc_issued mmc_blk_mq_issue_rq(struct mmc_queue *mq, struct request *req)
+ 	struct mmc_host *host = card->host;
+ 	int ret;
+ 
++	/* mmc_get_card() cannot pass a runtime-resume failure to this caller. */
++	if (mmc_card_sd(card) && mmc_card_suspended(card))
++		return MMC_REQ_FAILED_TO_START;
++
+ 	ret = mmc_blk_part_switch(card, md->part_type);
+ 	if (ret)
+ 		return MMC_REQ_FAILED_TO_START;
+diff --git a/drivers/mmc/core/sd.c b/drivers/mmc/core/sd.c
+index b4ee0207ba43b5f1e7ddbf3889201dc37a8b788c..8bb19db20fa3664e8a04787e4fe23e48afc60a0f 100644
+--- a/drivers/mmc/core/sd.c
++++ b/drivers/mmc/core/sd.c
+@@ -12,6 +12,7 @@
+ #include <linux/slab.h>
+ #include <linux/stat.h>
+ #include <linux/pm_runtime.h>
++#include <linux/of.h>
+ 
+ #include <linux/mmc/host.h>
+ #include <linux/mmc/card.h>
+@@ -1449,6 +1450,12 @@ static void mmc_sd_detect(struct mmc_host *host)
+ 	}
+ }
+ 
++static bool mmc_sd_cv184x(struct mmc_host *host)
++{
++	return of_device_is_compatible(mmc_dev(host)->of_node,
++				      "cvitek,cv184x-sd");
++}
++
+ static int _mmc_sd_suspend(struct mmc_host *host)
+ {
+ 	int err = 0;
+@@ -1462,7 +1469,10 @@ static int _mmc_sd_suspend(struct mmc_host *host)
+ 		err = mmc_deselect_cards(host);
+ 
+ 	if (!err) {
+-		mmc_power_off_suspend(host);
++		if (mmc_sd_cv184x(host))
++			mmc_power_off(host);
++		else
++			mmc_power_off_suspend(host);
+ 		mmc_card_set_suspended(host->card);
+ 	}
+ 
+@@ -1477,11 +1487,39 @@ static int _mmc_sd_suspend(struct mmc_host *host)
+ static int mmc_sd_suspend(struct mmc_host *host)
+ {
+ 	int err;
++	u32 status = 0;
+ 	// ktime_t start, end;
+ 	// s64 delta_us;
+ 	
+ 	// start = ktime_get();
+ 
++	if (mmc_sd_cv184x(host)) {
++		/* The block queues are quiesced. Reject a failed or busy card. */
++		err = pm_runtime_resume_and_get(&host->card->dev);
++		if (err < 0) {
++			pr_err("%s: SD resume unavailable before STR: err=%d\n",
++			       mmc_hostname(host), err);
++			return err;
++		}
++
++		mmc_claim_host(host);
++		if (mmc_card_suspended(host->card))
++			err = -EIO;
++		else
++			err = mmc_send_status(host->card, &status);
++		if (!err && (R1_STATUS(status) ||
++			     !(status & R1_READY_FOR_DATA) ||
++			     R1_CURRENT_STATE(status) != R1_STATE_TRAN))
++			err = -EBUSY;
++		mmc_release_host(host);
++		pm_runtime_put_noidle(&host->card->dev);
++		if (err) {
++			pr_err("%s: SD not ready before STR: err=%d status=%#x\n",
++			       mmc_hostname(host), err, status);
++			return err;
++		}
++	}
++
+ 	err = _mmc_sd_suspend(host);
+ 	if (!err) {
+ 		pm_runtime_disable(&host->card->dev);
+@@ -1510,9 +1548,18 @@ static int _mmc_sd_resume(struct mmc_host *host)
+ 	if (!mmc_card_suspended(host->card))
+ 		goto out;
+ 
+-	mmc_power_up_resume(host, host->card->ocr);
+-	err = mmc_sd_init_card_resume(host, host->card->ocr, host->card);
+-	mmc_card_clr_suspended(host->card);
++	if (mmc_sd_cv184x(host)) {
++		/* The fast resume variants omit power and CMD0 settling delays. */
++		pr_info_once("%s: SD resume uses standard power/CMD0 timing\n",
++			     mmc_hostname(host));
++		mmc_power_up(host, host->card->ocr);
++		err = mmc_sd_init_card(host, host->card->ocr, host->card);
++	} else {
++		mmc_power_up_resume(host, host->card->ocr);
++		err = mmc_sd_init_card_resume(host, host->card->ocr, host->card);
++	}
++	if (!err)
++		mmc_card_clr_suspended(host->card);
+ 
+ out:
+ 	mmc_release_host(host);
+@@ -1561,7 +1608,7 @@ static int mmc_sd_runtime_resume(struct mmc_host *host)
+ 		pr_err("%s: error %d doing runtime resume\n",
+ 			mmc_hostname(host), err);
+ 
+-	return 0;
++	return err;
+ }
+ 
+ static int mmc_sd_hw_reset(struct mmc_host *host)
+diff --git a/drivers/mmc/host/cvitek/sdhci-cv184x.c b/drivers/mmc/host/cvitek/sdhci-cv184x.c
+index 9a01a62aa74c03e02d51d349e98467c2bd3dddd8..dfb8bdd7fcb44ff3e6b8d797491ebda96462bc7e 100644
+--- a/drivers/mmc/host/cvitek/sdhci-cv184x.c
++++ b/drivers/mmc/host/cvitek/sdhci-cv184x.c
+@@ -1050,7 +1050,8 @@ static void sdhci_cv184x_sd_dump_vendor_regs(struct sdhci_host *host)
+ 		PAD_SDIO0_D3, (REG_SDIO0_D3 & 0x04)>>2, (REG_SDIO0_D3 & 0x08)>>3,
+ 		(REG_SDIO0_D3 & 0x80)>>7, (REG_SDIO0_D3 & 0x40)>>6, (REG_SDIO0_D3 & 0x20)>>5);
+ 
+-	SDHCI_DUMP(": clk_sd0 enable:%d\n", (readl(cvi_host->clkgenbase + 0xEC) & 0x4) >> 3); // 0x030020EC bit(3)
++	SDHCI_DUMP(": clk_sd0 enable:%u\n",
++		   (unsigned int)((readl(cvi_host->clkgenbase + 0xEC) & BIT(3)) >> 3));
+ 	SDHCI_DUMP(": clk_sd0 clk reg:%08x\n", readl(cvi_host->clkgenbase + 0x98));
+ }
+ 

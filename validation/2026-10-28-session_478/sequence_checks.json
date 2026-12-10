@@ -1,0 +1,62 @@
+[
+  {
+    "file": "000001_normal.mp4",
+    "first_seq": 0,
+    "last_seq": 302,
+    "gaps": []
+  },
+  {
+    "file": "000002_aov.mp4",
+    "first_seq": 305,
+    "last_seq": 360,
+    "gaps": [
+      {
+        "from": 305,
+        "to": 309,
+        "missing": 3
+      }
+    ]
+  },
+  {
+    "file": "000003_normal.mp4",
+    "first_seq": 361,
+    "last_seq": 933,
+    "gaps": []
+  },
+  {
+    "file": "000004_aov.mp4",
+    "first_seq": 936,
+    "last_seq": 988,
+    "gaps": [
+      {
+        "from": 936,
+        "to": 940,
+        "missing": 3
+      }
+    ]
+  },
+  {
+    "file": "000005_normal.mp4",
+    "first_seq": 989,
+    "last_seq": 1597,
+    "gaps": []
+  },
+  {
+    "file": "000006_aov.mp4",
+    "first_seq": 1600,
+    "last_seq": 1620,
+    "gaps": [
+      {
+        "from": 1600,
+        "to": 1604,
+        "missing": 3
+      }
+    ]
+  },
+  {
+    "file": "000007_normal.mp4",
+    "first_seq": 1621,
+    "last_seq": 2202,
+    "gaps": []
+  }
+]

@@ -1,0 +1,17 @@
+cp aov_demo install/
+cp /data/jigang.wang/cv184x_v6.3.2_branch_aov/ipcamera/resources/isp/aov_v1.1.bin install/aov_v1.1.bin
+cp /data/jigang.wang/cv184x_v6.3.2_branch_aov/ipcamera/resources/ai_model/yolov8n_det_monitor_person_256_448_INT8_cv184x.bmodel install/yolov8n_det_monitor_person_256_448_INT8_cv184x.bmodel
+cp resources/GO_FONT_LICENSE.txt install/
+cp scripts/run_aov_demo.sh install/
+cp scripts/run_aov_debug.sh scripts/collect_aov_diag.sh scripts/verify_button_wakeup.sh install/
+=== Install done (static AI link; system runtime libraries supplied by BSP) ===
+  Binary: install/aov_demo
+  ISP PQ: install/aov_v1.1.bin
+
+  Deploy to board:
+    Copy install/aov_demo, *.bin, *.bmodel and run_aov_demo.sh to SD card /mnt/sd/
+    On board: cd /mnt/sd && sh ./run_aov_demo.sh
+cd install && sha256sum aov_demo aov_v1.1.bin \
+	yolov8n_det_monitor_person_256_448_INT8_cv184x.bmodel \
+	GO_FONT_LICENSE.txt run_aov_demo.sh run_aov_debug.sh \
+	collect_aov_diag.sh verify_button_wakeup.sh > SHA256SUMS

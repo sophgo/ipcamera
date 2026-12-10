@@ -1,0 +1,71 @@
+From ff27bba7f89ca69c90bc7c1b17faf44e0a10e320 Mon Sep 17 00:00:00 2001
+From: "jigang.wang" <jigang.wang@sophgo.com>
+Date: Mon, 2 Nov 2026 16:48:48 +0800
+Subject: [PATCH] [fix](fsbl): quiet AOV resume logs
+
+[Description ]:
+Enable AOV_REDUCE_TIME by default so BL2 resume keeps only
+warning-level timing logs. Keep T/ET markers for wake timing, and allow
+AOV_REDUCE_TIME=n to restore verbose logs when debugging.
+
+[Root cause  ]:
+Verbose FSBL resume logs and console init add serial overhead during
+every low-power wake.
+
+[Jira id     ]: NA
+[Chip project]: CV184X
+[Confirm test]:
+Checked Makefile default and override behavior. BL2 dry-run confirmed
+LOG_LEVEL=1 and CONFIG_AOV_REDUCE_TIME in compile flags.
+
+[Side effects]:
+Default FSBL boot/resume logs are quieter. Rebuild with
+AOV_REDUCE_TIME=n for verbose bring-up logs.
+
+Change-Id: I452983c5b38e2be3001be205094e6a3094b43f25
+---
+ Makefile                                 | 5 +++++
+ plat/cvitek/cv184x/common/cv_bl2_setup.c | 4 ++++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/Makefile b/Makefile
+index c6c809a..49a3f98 100644
+--- a/Makefile
++++ b/Makefile
+@@ -44,6 +44,11 @@ MAKE_HELPERS_DIRECTORY := make_helpers/
+ 
+ V ?= 0
+ DEBUG := 0
++# AOV demo: keep the FSBL resume path quiet by default. The boot log is
++# dominated by the BL2 SRAM log replay and NOTICE/INFO traces, and the
++# console traffic lengthens every low-power wake. Set AOV_REDUCE_TIME=n on
++# the make command line to restore the verbose boot log for debugging.
++AOV_REDUCE_TIME ?= y
+ ifeq ($(AOV_REDUCE_TIME), y)
+ LOG_LEVEL := 1
+ else
+diff --git a/plat/cvitek/cv184x/common/cv_bl2_setup.c b/plat/cvitek/cv184x/common/cv_bl2_setup.c
+index 736efcd..9dcef25 100644
+--- a/plat/cvitek/cv184x/common/cv_bl2_setup.c
++++ b/plat/cvitek/cv184x/common/cv_bl2_setup.c
+@@ -412,6 +412,7 @@ void platform_warmentry(void)
+ 		disable_mmu_icache_el3();
+ 		__asm__ volatile("tlbi alle3\n");
+ #endif
++		WARN("ET:%u\n", read_time_ms());
+ 		warmboot_entry();
+ 	}
+ }
+@@ -619,6 +620,9 @@ void platform_setup(void)
+ {
+ 	/* config_rgmii_power(); */
+ 	time_records->fsbl_start = read_time_ms();
++	/* WARN survives CONFIG_AOV_REDUCE_TIME: one line per resume keeps the
++	 * FSBL entry/exit timing visible without restoring the full trace. */
++	WARN("T: %u\n", time_records->fsbl_start);
+ 
+ 	NOTICE("\n[BL2] FSBL %s:%s\n", version_string, build_message);
+ 
+-- 
+2.25.1
+

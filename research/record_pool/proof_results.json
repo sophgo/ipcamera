@@ -1,0 +1,140 @@
+{
+  "source_session": "session_218_194312382320_0",
+  "segments": 15,
+  "frames": 1716,
+  "single_file": {
+    "file": "pool_000001.aov",
+    "capacity_bytes": 33554432,
+    "preallocation": "posix_fallocate",
+    "used_bytes": 19808256
+  },
+  "allocated_bytes": 33554432,
+  "video_bytes": 19513391,
+  "index_rows_identical": true,
+  "media_sha256_identical": true,
+  "all_exported_mp4_decode": true,
+  "smaller_pool_files": 3,
+  "time_query_frames_verified": 1716,
+  "sequential_allocation_verified": true,
+  "capacity_rejection": true,
+  "prefix_recovery": {
+    "missing_commit": {
+      "recovered_blocks": 14,
+      "stop": "uncommitted_or_corrupt_block"
+    },
+    "corrupt_payload": {
+      "recovered_blocks": 14,
+      "stop": "uncommitted_or_corrupt_block"
+    }
+  },
+  "media": [
+    {
+      "file": "000001_normal.mp4",
+      "frames": 303,
+      "sha256": "6d742f78d0ee7b672207942d7db7b7b3348a354152f061890574539e833337c9",
+      "duration": "10.099000",
+      "avg_frame_rate": "303000/10099"
+    },
+    {
+      "file": "000002_aov.mp4",
+      "frames": 5,
+      "sha256": "5791ca773fdd5b2923d638dd32f5a828876b8e9232a1bc1d66812828428522f9",
+      "duration": "25.774000",
+      "avg_frame_rate": "2500/12887"
+    },
+    {
+      "file": "000003_normal.mp4",
+      "frames": 153,
+      "sha256": "701fd040a03d3dea9e530959a9a29e0fee83da8293032ad1e2437436a6066994",
+      "duration": "5.099000",
+      "avg_frame_rate": "153000/5099"
+    },
+    {
+      "file": "000004_aov.mp4",
+      "frames": 3,
+      "sha256": "80aa7848d40091f78f2901bfb03c495d9d15b2203cc51d0eff641e56d0b6dc56",
+      "duration": "15.467000",
+      "avg_frame_rate": "3000/15467"
+    },
+    {
+      "file": "000005_normal.mp4",
+      "frames": 153,
+      "sha256": "2bc39221fdd8ea666e0a402f54569af91985933d2d5ae59b1d08725efe0c02a7",
+      "duration": "5.099000",
+      "avg_frame_rate": "153000/5099"
+    },
+    {
+      "file": "000006_aov.mp4",
+      "frames": 3,
+      "sha256": "6096a693f675245ba2c73f2675ebb348609df47c4c8b1f629d7be8ce4c6e5b1d",
+      "duration": "16.432000",
+      "avg_frame_rate": "375/2054"
+    },
+    {
+      "file": "000007_normal.mp4",
+      "frames": 153,
+      "sha256": "7149e1171ed9fc36f75de2af797d992962dda7f2b1c1a76a407ba90f76f6212c",
+      "duration": "5.099000",
+      "avg_frame_rate": "153000/5099"
+    },
+    {
+      "file": "000008_aov.mp4",
+      "frames": 11,
+      "sha256": "8d921f2066baadcded321122f9f76735887ff8a304792b885837cb04aa1e7ce7",
+      "duration": "58.366000",
+      "avg_frame_rate": "500/2653"
+    },
+    {
+      "file": "000009_normal.mp4",
+      "frames": 636,
+      "sha256": "a2a8a31ea0f162040f222a4cfc7779c0f05477b5fce94a113bc69a33206bb6bd",
+      "duration": "21.199000",
+      "avg_frame_rate": "636000/21199"
+    },
+    {
+      "file": "000010_aov.mp4",
+      "frames": 13,
+      "sha256": "009c8ab90e9ad7f0f121ef78ee8e3e4657d9c3dd19318ec3026df88924a74da7",
+      "duration": "67.333000",
+      "avg_frame_rate": "13000/67333"
+    },
+    {
+      "file": "000011_aov.mp4",
+      "frames": 13,
+      "sha256": "2cf89e79f7127b3178c74635790a73e6d576263af7f16454810206023e330c70",
+      "duration": "67.999000",
+      "avg_frame_rate": "13000/67999"
+    },
+    {
+      "file": "000012_aov.mp4",
+      "frames": 8,
+      "sha256": "238726b86c7a2ba1c2df25ea00c1cccb7276a45f10e7fb955a7b23352ad9211c",
+      "duration": "41.000000",
+      "avg_frame_rate": "8/41"
+    },
+    {
+      "file": "000013_normal.mp4",
+      "frames": 153,
+      "sha256": "70e561b0fef2cf52bbc9c3fe1201fc16a4d6b185aa93bf4a9423092a8b570d5a",
+      "duration": "5.099000",
+      "avg_frame_rate": "153000/5099"
+    },
+    {
+      "file": "000014_aov.mp4",
+      "frames": 1,
+      "sha256": "9e1721b50a1557e49b7fe8fef72855fbf581404ff38656b210c87520d926abfe",
+      "duration": "5.000000",
+      "avg_frame_rate": "1/5"
+    },
+    {
+      "file": "000015_normal.mp4",
+      "frames": 108,
+      "sha256": "d136cd50efeaaa5f861c9bfc57ef783e5e0c3d0049376c4cd5b2b717395ccab5",
+      "duration": "3.599000",
+      "avg_frame_rate": "108000/3599"
+    }
+  ],
+  "artifacts": "/tmp/aov-pool-proof-z32zea3k",
+  "scope": "desktop offline proof; no board or circular overwrite test",
+  "query_bounds_and_button_tail_clipping_verified": true
+}
