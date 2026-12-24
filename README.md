@@ -1,3 +1,5 @@
+[中文](README.md) | [Русский](README.ru.md)
+
 # CV184X ipcamera（AOV 分支）
 
 本工程是 CV184X SDK 中 `ipcamera` 项目的 `aov` 分支，当前实现低功耗摄像头参考应用：无人时周期唤醒，采集、检测并记录一帧；人形或 BUTTON1 触发后进入正常帧率录像。适合客户在配套 SDK 与开发板上验证原型和参考集成。
